@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Option 3 - Blood bag label</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Inter+Tight:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<style>
+:root{--bg:#eef0ed;--card:#fbfcfa;--ink:#1b211e;--muted:#5d6762;--line:#cfd6d1;--red:#b0231c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Inter Tight",sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 24px}
+.label{background:var(--card);border:1.5px solid var(--ink);display:grid;grid-template-columns:180px 1fr 220px}
+.label>div{padding:20px;border-right:1.5px solid var(--ink)}.label>div:last-child{border-right:0}
+.type{background:var(--red);color:var(--card);font:600 88px/1 Newsreader;display:flex;align-items:center;justify-content:center}
+.cap{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+h1{font:400 34px/1.15 Newsreader;margin:6px 0}
+.num{font:600 64px/1 Newsreader;font-variant-numeric:tabular-nums}.num span{color:var(--muted);font-size:32px}
+.bar{height:8px;background:var(--line);margin-top:10px}.bar div{height:100%;width:58%;background:var(--red)}
+.rows{margin-top:28px;display:grid;grid-template-columns:1.1fr 1fr;gap:32px}
+h2{font:600 22px Newsreader;margin:0 0 10px;border-bottom:1.5px solid var(--ink);padding-bottom:6px}
+.w{display:grid;grid-template-columns:60px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.w b{font:600 28px Newsreader}.ev{padding:9px 0;border-bottom:1px dashed var(--line)}.ev time{color:var(--muted);margin-right:10px;font-variant-numeric:tabular-nums}
+@media (max-width:760px){.label{grid-template-columns:1fr}.label>div{border-right:0;border-bottom:1.5px solid var(--ink)}.rows{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<div class="label"><div class="type">O−</div><div><div class="cap">City Blood Bank · need #k3Fq</div><h1>12 donors, whole blood, by Friday 20 Nov 18:00</h1><div class="cap">Demo clock Mon 16 Nov 02:42</div></div>
+<div><div class="cap">Booked</div><div class="num">7<span>/12</span></div><div class="bar"><div></div></div></div></div>
+<div class="rows"><div><h2>Waves</h2><div class="w"><b>1</b><div>Asked 31 · expected 15.6 · got 7<br><small>Plenty of time. Fresh donors only.</small></div></div><div class="w"><b>2</b><div>Asked 14 · expected 8.5<br><small>Wave 1 under-delivered, so the factor goes up to 1.7.</small></div></div></div>
+<div><h2>Live</h2><div class="ev"><time>02:41</time>Leila S. said yes</div><div class="ev"><time>02:38</time>Omar K. can't come</div><div class="ev"><time>02:30</time>Wave 2 sent</div></div></div>
+</div></body></html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M16 3C11 10 7 15 7 20a9 9 0 0 0 18 0c0-5-4-10-9-17z%27 fill=%27%23a8231c%27/%3E%3C/svg%3E">
+<title>Can you come? | Last Pint</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0ec;--card:#fbfbf9;--ink:#1d221f;--muted:#5c645f;--line:#d3d9d4;--red:#a8231c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Geist,"Helvetica Neue",sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+main{max-width:460px;width:100%;background:var(--card);border:1.5px solid var(--ink)}
+.top{background:var(--red);color:var(--card);padding:14px 22px;font:500 12px "Geist Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.body{padding:24px 22px 26px}
+h1{font:400 32px/1.15 Newsreader,serif;letter-spacing:-.02em;margin:0 0 14px}
+p{margin:0 0 12px;color:var(--muted)}
+form{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+button{min-height:54px;border-radius:5px;font:500 17px Geist,sans-serif;cursor:pointer}
+.yes{background:var(--ink);color:var(--card);border:0}
+.yes:hover{background:#3a413c}
+.no{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.no:hover{border-color:var(--ink)}
+button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+button:active{transform:scale(.98)}
+button{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+button:disabled{opacity:.6;cursor:wait}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%}
+@media (prefers-reduced-motion:no-preference){.spin{animation:rot .8s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">{{org}}</div>
+  <div class="body">
+    <h1>{{first}}, can you come by {{when}}?</h1>
+    <p>{{where}} needs {{label}}. {{note}}</p>
+    <p>If enough people say yes before you, we will tell you and you do not need to come.</p>
+    <form method="post" action="/r/{{invite}}" id="f">
+      <input type="hidden" name="answer" id="answer" value="" disabled>
+      <button class="yes" name="answer" value="yes" type="submit">Yes, I can come</button>
+      <button class="no" name="answer" value="no" type="submit">Not this time</button>
+    </form>
+  </div>
+</main>
+<script>
+// One tap only: copy the answer into a hidden field, then lock both buttons
+// (disabled buttons are left out of the form data, so the hidden field carries it).
+// Without JS, or without e.submitter, the plain form still works.
+const f = document.getElementById("f");
+const labels = [...f.querySelectorAll("button")].map((x) => x.innerHTML);
+f.addEventListener("submit", (e) => {
+  if (f.dataset.sent) { e.preventDefault(); return; }
+  const b = e.submitter;
+  if (!b) return;
+  f.dataset.sent = "1";
+  const hidden = document.getElementById("answer");
+  hidden.value = b.value; hidden.disabled = false;
+  f.querySelectorAll("button").forEach((x) => { x.disabled = true; });
+  b.innerHTML = '<span class="spin" aria-hidden="true"></span>' + (b.value === "yes" ? "Booking your slot" : "Saving");
+});
+window.addEventListener("pageshow", (e) => {
+  if (!e.persisted) return;  // back button restored a locked form: unlock it
+  delete f.dataset.sent;
+  f.querySelectorAll("button").forEach((x, i) => { x.disabled = false; x.innerHTML = labels[i]; });
+});
+</script>
+</body>
+</html>

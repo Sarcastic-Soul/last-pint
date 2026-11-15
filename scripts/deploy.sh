@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Build and deploy with SAM. Secrets and inboxes come from .env (never committed).
+set -euo pipefail
+cd "$(dirname "$0")/.."
+[ -f .env ] && set -a && . ./.env && set +a
+STACK_NAME=${STACK_NAME:-last-pint}
+sam build --cached
+# SAM rejects empty overrides, so pass only the parameters that are set.
+params=()
+add() { [ -n "${2:-}" ] && params+=("$1=$2"); return 0; }
+add SenderEmail "${SENDER_EMAIL:-}"
+add HeroEmails "${HERO_EMAILS:-}"
+add MailMode "${MAIL_MODE:-log}"
+add CreateKey "${CREATE_KEY:-}"
+add AlertEmail "${ALERT_EMAIL:-}"
+sam deploy \
+  --stack-name "$STACK_NAME" \
+  --resolve-s3 \
+  --capabilities CAPABILITY_IAM \
+  --no-confirm-changeset --no-fail-on-empty-changeset \
+  --parameter-overrides "${params[@]}"
+aws cloudformation describe-stacks --stack-name "$STACK_NAME" \
+  --query "Stacks[0].Outputs[?OutputKey=='AppUrl'].OutputValue" --output text

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M16 3C11 10 7 15 7 20a9 9 0 0 0 18 0c0-5-4-10-9-17z%27 fill=%27%23a8231c%27/%3E%3C/svg%3E">
+<title>Last Pint</title>
+<meta name="description" content="Type what you are short of. Last Pint asks donors in waves and stops the moment every slot is filled.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<style>
+:root{--bg:#eef0ec;--card:#fbfbf9;--ink:#1d221f;--muted:#5c645f;--line:#d3d9d4;--red:#a8231c;--red-soft:#f7e3e1;--amber:#8a5a00;--amber-soft:#f8efd6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,"Helvetica Neue",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 24px 72px}
+.cap{font:500 11px/1.4 "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.nav{display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;gap:8px;align-items:center;font:600 18px Newsreader,serif}
+.brand i{color:var(--red)}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;padding:64px 0 48px;border-bottom:1.5px solid var(--ink)}
+h1{font:400 58px/1.04 Newsreader,serif;letter-spacing:-.03em;margin:0 0 20px}
+h1 em{color:var(--red)}
+.lede{font-size:18px;max-width:34em;margin:0}
+form{background:var(--card);border:1.5px solid var(--ink);padding:22px;align-self:start}
+label{display:block;margin-bottom:8px}
+textarea,input{width:100%;font:18px/1.45 Newsreader,serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:4px;padding:12px;resize:vertical}
+textarea:focus,input:focus{outline:2px solid var(--red);outline-offset:1px;border-color:transparent}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:5px;background:var(--ink);color:var(--card);font:500 15px Geist,sans-serif;border:0;cursor:pointer}
+.btn:hover{background:#3a413c}.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.7;cursor:wait}
+.spin{display:inline-block;width:15px;height:15px;border:2px solid rgba(251,251,249,.35);border-top-color:var(--card);border-radius:50%}
+@media (prefers-reduced-motion:no-preference){.spin{animation:rot .8s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}}
+.btn:focus-visible,.ex:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.examples{margin-top:18px;display:flex;flex-direction:column;gap:6px}
+.ex{all:unset;cursor:pointer;font:15px/1.4 Newsreader,serif;font-style:italic;color:var(--muted);padding:6px 0;border-bottom:1px dashed var(--line)}
+.ex:hover{color:var(--ink)}
+.msg{margin-top:14px;padding:12px 14px;display:none;font-size:15px}
+.msg.q{background:var(--amber-soft);color:var(--amber)}
+.msg.e{background:var(--red-soft);color:var(--red)}
+.keyrow{display:none;margin-top:12px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:40px}
+.step{padding:0 20px 0 0}
+.step+.step{padding-left:20px;border-left:1px solid var(--line)}
+.step b{display:block;font:600 34px/1 Newsreader,serif;margin-bottom:8px;color:var(--red)}
+.step p{margin:0;font-size:15px}
+.honest{margin-top:48px;display:grid;grid-template-columns:200px 1fr;gap:24px;border-top:1px solid var(--line);padding-top:20px}
+.honest ul{margin:0;padding-left:18px;font-size:15px;color:var(--muted)}
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:28px;padding:36px 0 32px}
+  h1{font-size:40px}
+  .steps{grid-template-columns:1fr 1fr;gap:24px}
+  .step+.step{border-left:0;padding-left:0}
+  .honest{grid-template-columns:1fr}
+  .wrap{padding:18px 16px 56px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav"><span class="brand"><i class="ph-bold ph-drop"></i>Last Pint</span><span class="cap">City Blood Bank demo</span></nav>
+  <section class="hero">
+    <div>
+      <h1>Short on blood? Say it in <em>one sentence.</em></h1>
+      <p class="lede">Last Pint reads what you need, asks the right donors in small waves, and stops the moment every slot is filled. Nobody gets asked who isn't needed, and nobody shows up to a slot that's already full.</p>
+    </div>
+    <form id="f" novalidate>
+      <label for="text" class="cap">What do you need?</label>
+      <textarea id="text" name="text" rows="3" maxlength="280" required placeholder="short on O-negative, need 12 donors by Friday"></textarea>
+      <div class="keyrow" id="keyrow"><label for="key" class="cap">Create key</label><input id="key" type="password" autocomplete="off"></div>
+      <div class="row"><span class="cap" id="chars">0 / 280</span><button class="btn" id="go" type="submit"><i class="ph-bold ph-paper-plane-tilt"></i>Start filling</button></div>
+      <div class="msg" id="msg" role="status" aria-live="polite"></div>
+      <div class="examples" aria-label="Examples">
+        <span class="cap">Try one</span>
+        <button type="button" class="ex">short on O-negative, need 12 donors by Friday</button>
+        <button type="button" class="ex">kal subah 10 baje tak 6 B+ donors chahiye, platelets</button>
+        <button type="button" class="ex">Food bank needs 5 Spanish-speaking volunteers with a truck Saturday 8am</button>
+        <button type="button" class="ex">need some donors soon</button>
+      </div>
+    </form>
+  </section>
+  <section class="steps">
+    <div class="step"><b>1</b><p>Bedrock (Ministral 14B) turns your sentence into a need: type, count, deadline. If something is missing, it asks you.</p></div>
+    <div class="step"><b>2</b><p>For each wave, the model sets a policy: how much to over-ask, who first, how long to wait. Code picks the donors and checks every number.</p></div>
+    <div class="step"><b>3</b><p>Each yes is booked in one DynamoDB transaction. Fifty people tapping yes at once can never book thirteen of twelve slots.</p></div>
+    <div class="step"><b>4</b><p>Step Functions waits between waves and stops the instant the last slot fills. Everyone still waiting gets a "no longer needed" note.</p></div>
+  </section>
+  <section class="honest">
+    <span class="cap">What is real here</span>
+    <ul>
+      <li>The AI, the workflow, the booking and the emails to marked inboxes are real AWS services.</li>
+      <li>Most donors are a synthetic pool of 400 people who answer on their own, based on their reply history. They are labelled "simulated" on the board.</li>
+      <li>A demo clock runs time fast: 1 real second is 3 minutes. Limits: up to {{max}} people per need, 3 waves, a few needs per hour per visitor.</li>
+    </ul>
+  </section>
+</div>
+<script>
+const f = document.getElementById("f"), t = document.getElementById("text"), msg = document.getElementById("msg"), go = document.getElementById("go");
+const show = (cls, text) => { msg.className = "msg " + cls; msg.textContent = text; msg.style.display = "block"; };
+const idle = go.innerHTML;
+const busy = (on) => {
+  go.disabled = on; f.setAttribute("aria-busy", String(on));
+  go.innerHTML = on ? '<span class="spin" aria-hidden="true"></span>Reading' : idle;
+};
+t.addEventListener("input", () => document.getElementById("chars").textContent = `${t.value.length} / 280`);
+document.querySelectorAll(".ex").forEach(b => b.addEventListener("click", () => { t.value = b.textContent; t.dispatchEvent(new Event("input")); t.focus(); }));
+f.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!t.value.trim()) { show("e", "Describe what you need in one sentence."); return; }
+  if (go.disabled) return;
+  busy(true); show("q", "The model is reading your message. This takes a few seconds.");
+  const headers = {"content-type": "application/json"};
+  const key = document.getElementById("key").value; if (key) headers["x-create-key"] = key;
+  try {
+    const r = await fetch("/api/needs", {method: "POST", headers, body: JSON.stringify({text: t.value.trim()})});
+    const d = await r.json().catch(() => ({}));
+    if (r.status === 201) { show("q", "Need created. Opening the live board."); location.href = d.url; return; }
+    if (r.status === 422) show("q", d.question);
+    else if (r.status === 429) show("e", d.message || `Too many needs from this connection. Try again in ${Math.ceil((d.retryAfter || 60) / 60)} min.`);
+    else if (r.status === 403) { document.getElementById("keyrow").style.display = "block"; show("e", d.message); }
+    else show("e", d.message || "Something went wrong. Try again.");
+  } catch (err) { show("e", "Network error. Try again."); }
+  busy(false);
+});
+</script>
+</body>
+</html>

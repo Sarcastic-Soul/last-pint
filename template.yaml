@@ -1,0 +1,315 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Last Pint - fills urgent blood-donor and volunteer slots in waves.
+  Bedrock plans each wave, Step Functions runs the loop, DynamoDB books slots atomically.
+  Every cost lever has a hard cap (see docs/COST_AND_LIMITS.md).
+
+Parameters:
+  SenderEmail:
+    Type: String
+    Default: ""
+    Description: Verified SES address that invites are sent from. Empty = no real email.
+  HeroEmails:
+    Type: String
+    Default: ""
+    Description: Comma-separated inboxes for the hero donors. Only these can ever get real email.
+  MailMode:
+    Type: String
+    Default: log
+    AllowedValues: [log, ses]
+  CreateKey:
+    Type: String
+    Default: ""
+    NoEcho: true
+    Description: Optional shared secret (x-create-key header) required to create needs.
+  AlertEmail:
+    Type: String
+    Default: ""
+    Description: Where the monthly $5 budget alert goes. Empty = no budget created.
+  DemoScale:
+    Type: Number
+    Default: 180
+    Description: Demo seconds per real second (180 = 1 s is 3 minutes).
+  SimMood:
+    Type: String
+    Default: "0.8"
+    Description: Simulated donors say yes at this fraction of their usual rate.
+
+Conditions:
+  HasAlertEmail: !Not [!Equals [!Ref AlertEmail, ""]]
+
+Globals:
+  Function:
+    Runtime: python3.13
+    Architectures: [arm64]
+    CodeUri: src/
+    MemorySize: 256
+    Environment:
+      Variables:
+        TABLE_NAME: !Ref Table
+        MODEL_ID: mistral.ministral-3-14b-instruct
+        FALLBACK_MODEL_ID: us.amazon.nova-2-lite-v1:0
+        STATE_MACHINE_ARN: !Sub arn:aws:states:${AWS::Region}:${AWS::AccountId}:stateMachine:${AWS::StackName}-flow
+        SIMULATOR_FN: !Sub ${AWS::StackName}-simulator
+        MAIL_MODE: !Ref MailMode
+        SENDER_EMAIL: !Ref SenderEmail
+        HERO_EMAILS: !Ref HeroEmails
+        MAIL_ALLOWLIST: !Ref HeroEmails
+        CREATE_KEY: !Ref CreateKey
+        DEMO_SCALE: !Ref DemoScale
+        SIM_MOOD: !Ref SimMood
+
+Resources:
+  # ---------- data ----------
+  Table:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      # Hard ceiling on DynamoDB throughput, so a flood cannot scale the bill.
+      OnDemandThroughput:
+        MaxReadRequestUnits: 200
+        MaxWriteRequestUnits: 100
+      AttributeDefinitions:
+        - { AttributeName: pk, AttributeType: S }
+        - { AttributeName: sk, AttributeType: S }
+      KeySchema:
+        - { AttributeName: pk, KeyType: HASH }
+        - { AttributeName: sk, KeyType: RANGE }
+      TimeToLiveSpecification:
+        AttributeName: ttl
+        Enabled: true
+
+  # ---------- HTTP API with throttling ----------
+  HttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      DefaultRouteSettings:
+        ThrottlingRateLimit: 10
+        ThrottlingBurstLimit: 20
+      RouteSettings:
+        "POST /api/needs":
+          ThrottlingRateLimit: 0.5
+          ThrottlingBurstLimit: 2
+        "POST /r/{invite}":
+          ThrottlingRateLimit: 5
+          ThrottlingBurstLimit: 10
+
+  # ---------- functions ----------
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub ${AWS::StackName}-api
+      Handler: handlers.api.handler
+      Timeout: 29
+      MemorySize: 512
+      LoggingConfig:
+        LogGroup: !Ref ApiLogs
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref Table }
+        - Statement:
+            - Effect: Allow
+              Action: states:StartExecution
+              Resource: !Sub arn:aws:states:${AWS::Region}:${AWS::AccountId}:stateMachine:${AWS::StackName}-flow
+            - Effect: Allow
+              Action: states:SendTaskSuccess
+              Resource: !Sub arn:aws:states:${AWS::Region}:${AWS::AccountId}:stateMachine:${AWS::StackName}-flow
+            - Effect: Allow
+              Action: [bedrock:InvokeModel]
+              Resource:
+                - !Sub arn:aws:bedrock:${AWS::Region}::foundation-model/mistral.ministral-3-14b-instruct
+                - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/us.amazon.nova-2-lite-v1:0
+                - arn:aws:bedrock:*::foundation-model/amazon.nova-2-lite-v1:0
+      Events:
+        Home:
+          Type: HttpApi
+          Properties: { ApiId: !Ref HttpApi, Method: GET, Path: / }
+        Board:
+          Type: HttpApi
+          Properties: { ApiId: !Ref HttpApi, Method: GET, Path: "/n/{id}" }
+        InvitePage:
+          Type: HttpApi
+          Properties: { ApiId: !Ref HttpApi, Method: GET, Path: "/r/{invite}" }
+        InviteAnswer:
+          Type: HttpApi
+          Properties: { ApiId: !Ref HttpApi, Method: POST, Path: "/r/{invite}" }
+        CreateNeed:
+          Type: HttpApi
+          Properties: { ApiId: !Ref HttpApi, Method: POST, Path: /api/needs }
+        GetNeed:
+          Type: HttpApi
+          Properties: { ApiId: !Ref HttpApi, Method: GET, Path: "/api/needs/{id}" }
+
+  WorkflowFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub ${AWS::StackName}-workflow
+      Handler: handlers.workflow.handler
+      Timeout: 30
+      LoggingConfig:
+        LogGroup: !Ref WorkflowLogs
+      Environment:
+        Variables:
+          API_URL: !Sub https://${HttpApi}.execute-api.${AWS::Region}.amazonaws.com
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref Table }
+        - Statement:
+            - Effect: Allow
+              Action: states:SendTaskSuccess
+              Resource: !Sub arn:aws:states:${AWS::Region}:${AWS::AccountId}:stateMachine:${AWS::StackName}-flow
+            - Effect: Allow
+              Action: lambda:InvokeFunction
+              Resource: !Sub arn:aws:lambda:${AWS::Region}:${AWS::AccountId}:function:${AWS::StackName}-simulator
+            - Effect: Allow
+              Action: ses:SendEmail
+              Resource: !Sub arn:aws:ses:${AWS::Region}:${AWS::AccountId}:identity/*
+            - Effect: Allow
+              Action: [bedrock:InvokeModel]
+              Resource:
+                - !Sub arn:aws:bedrock:${AWS::Region}::foundation-model/mistral.ministral-3-14b-instruct
+                - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/us.amazon.nova-2-lite-v1:0
+                - arn:aws:bedrock:*::foundation-model/amazon.nova-2-lite-v1:0
+
+  SimulatorFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub ${AWS::StackName}-simulator
+      Handler: handlers.simulator.handler
+      Timeout: 180
+      LoggingConfig:
+        LogGroup: !Ref SimulatorLogs
+      EventInvokeConfig:
+        MaximumRetryAttempts: 0
+        MaximumEventAgeInSeconds: 300
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref Table }
+        - Statement:
+            - Effect: Allow
+              Action: states:SendTaskSuccess
+              Resource: !Sub arn:aws:states:${AWS::Region}:${AWS::AccountId}:stateMachine:${AWS::StackName}-flow
+
+  ApiLogs:
+    Type: AWS::Logs::LogGroup
+    Properties: { LogGroupName: !Sub "/aws/lambda/${AWS::StackName}-api", RetentionInDays: 7 }
+  WorkflowLogs:
+    Type: AWS::Logs::LogGroup
+    Properties: { LogGroupName: !Sub "/aws/lambda/${AWS::StackName}-workflow", RetentionInDays: 7 }
+  SimulatorLogs:
+    Type: AWS::Logs::LogGroup
+    Properties: { LogGroupName: !Sub "/aws/lambda/${AWS::StackName}-simulator", RetentionInDays: 7 }
+
+  # ---------- the wave loop ----------
+  Flow:
+    Type: AWS::Serverless::StateMachine
+    Properties:
+      Name: !Sub ${AWS::StackName}-flow
+      Type: STANDARD
+      Policies:
+        - LambdaInvokePolicy: { FunctionName: !Ref WorkflowFunction }
+      DefinitionSubstitutions:
+        Fn: !GetAtt WorkflowFunction.Arn
+      Definition:
+        Comment: Plan a wave, send invites, wait for replies or the slots to fill, repeat.
+        QueryLanguage: JSONata
+        TimeoutSeconds: 1800
+        StartAt: PlanWave
+        States:
+          PlanWave:
+            Type: Task
+            Resource: arn:aws:states:::lambda:invoke
+            Arguments:
+              FunctionName: ${Fn}
+              Payload: "{% {'action': 'plan', 'needId': $states.input.needId} %}"
+            Output: "{% $states.result.Payload %}"
+            Retry: &retry
+              - ErrorEquals: [Lambda.ServiceException, Lambda.AWSLambdaException, Lambda.SdkClientException, Lambda.TooManyRequestsException]
+                IntervalSeconds: 2
+                MaxAttempts: 4
+                BackoffRate: 2
+            Catch: &bail
+              - ErrorEquals: [States.ALL]
+                Next: Finish
+                Output: "{% {'needId': $states.input.needId, 'error': true} %}"
+            Next: AnyoneToAsk
+          AnyoneToAsk:
+            Type: Choice
+            Choices:
+              - Condition: "{% $states.input.inviteCount > 0 %}"
+                Next: SendInvites
+            Default: Finish
+          SendInvites:
+            Type: Task
+            Resource: arn:aws:states:::lambda:invoke
+            Arguments:
+              FunctionName: ${Fn}
+              Payload: "{% {'action': 'send', 'needId': $states.input.needId, 'wave': $states.input.wave, 'waitSeconds': $states.input.waitSeconds} %}"
+            Output: "{% $states.result.Payload %}"
+            Retry: *retry
+            Catch: *bail
+            Next: WaitForReplies
+          WaitForReplies:
+            Type: Task
+            Resource: arn:aws:states:::lambda:invoke.waitForTaskToken
+            Arguments:
+              FunctionName: ${Fn}
+              Payload: "{% {'action': 'arm', 'needId': $states.input.needId, 'taskToken': $states.context.Task.Token} %}"
+            TimeoutSeconds: "{% $states.input.waitSeconds %}"
+            Output: "{% {'needId': $states.input.needId} %}"
+            Retry: *retry
+            Catch:
+              - ErrorEquals: [States.Timeout]
+                Next: CheckProgress
+                Output: "{% {'needId': $states.input.needId} %}"
+              - ErrorEquals: [States.ALL]
+                Next: Finish
+                Output: "{% {'needId': $states.input.needId, 'error': true} %}"
+            Next: CheckProgress
+          CheckProgress:
+            Type: Task
+            Resource: arn:aws:states:::lambda:invoke
+            Arguments:
+              FunctionName: ${Fn}
+              Payload: "{% {'action': 'check', 'needId': $states.input.needId} %}"
+            Output: "{% $states.result.Payload %}"
+            Retry: *retry
+            Catch: *bail
+            Next: NextStep
+          NextStep:
+            Type: Choice
+            Choices:
+              - Condition: "{% $states.input.decision = 'next' %}"
+                Next: PlanWave
+            Default: Finish
+          Finish:
+            Type: Task
+            Resource: arn:aws:states:::lambda:invoke
+            Arguments:
+              FunctionName: ${Fn}
+              Payload: "{% {'action': 'finish', 'needId': $states.input.needId, 'error': $exists($states.input.error) ? $states.input.error : false} %}"
+            Output: "{% $states.result.Payload %}"
+            Retry: *retry
+            End: true
+
+  # ---------- spending alarm ----------
+  MonthlyBudget:
+    Type: AWS::Budgets::Budget
+    Condition: HasAlertEmail
+    Properties:
+      Budget:
+        BudgetName: !Sub ${AWS::StackName}-monthly
+        BudgetType: COST
+        TimeUnit: MONTHLY
+        BudgetLimit: { Amount: 5, Unit: USD }
+      NotificationsWithSubscribers:
+        - Notification: { NotificationType: ACTUAL, ComparisonOperator: GREATER_THAN, Threshold: 50 }
+          Subscribers: [{ SubscriptionType: EMAIL, Address: !Ref AlertEmail }]
+        - Notification: { NotificationType: FORECASTED, ComparisonOperator: GREATER_THAN, Threshold: 100 }
+          Subscribers: [{ SubscriptionType: EMAIL, Address: !Ref AlertEmail }]
+
+Outputs:
+  AppUrl:
+    Value: !Sub https://${HttpApi}.execute-api.${AWS::Region}.amazonaws.com
+  StateMachineArn:
+    Value: !Ref Flow
+  TableName:
+    Value: !Ref Table

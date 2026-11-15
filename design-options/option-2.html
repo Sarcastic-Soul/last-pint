@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Option 2 - Departures board</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<style>
+:root{--bg:#1c1a18;--panel:#262320;--ink:#efe9e1;--muted:#a59a8e;--line:#3a3530;--red:#e04a3c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "IBM Plex Mono",monospace}
+.wrap{max-width:1240px;margin:0 auto;padding:24px}
+.bar{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.head{display:grid;grid-template-columns:2fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:16px 0}
+.head>div{padding:22px 0}.head>div+div{border-left:1px solid var(--line);padding-left:24px}
+h1{font:700 44px/1.05 "Space Grotesk";margin:0}h1 span{color:var(--red)}
+.big{font:700 96px/1 "Space Grotesk";font-variant-numeric:tabular-nums}.big em{color:var(--muted);font-style:normal;font-size:48px}
+.flap{display:flex;gap:4px;margin-top:10px}.flap div{flex:1;height:10px;background:var(--line)}.flap .f{background:var(--red)}
+table{width:100%;border-collapse:collapse}th{text-align:left;color:var(--muted);font-weight:400;font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:10px 6px;border-bottom:1px solid var(--line)}.st-yes{color:var(--red)}.st-no{color:var(--muted)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+h2{font:600 13px "Space Grotesk";text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:18px 0 8px}
+.reason{background:var(--panel);padding:14px;border-left:2px solid var(--red)}
+@media (max-width:760px){.head,.cols{grid-template-columns:1fr}.head>div+div{border-left:0;padding-left:0}}
+</style></head><body><div class="wrap">
+<div class="bar"><span><i class="ph ph-drop"></i> Last Pint · City Blood Bank</span><span>Demo clock Mon 16 Nov 02:42</span></div>
+<div class="head"><div><h1>12 × <span>O−</span><br>by Fri 18:00</h1></div><div><div class="big">07<em>/12</em></div><div class="flap"><div class="f"></div><div class="f"></div><div class="f"></div><div class="f"></div><div class="f"></div><div class="f"></div><div class="f"></div><div></div><div></div><div></div><div></div><div></div></div></div></div>
+<div class="cols"><div><h2>Wave plan</h2><div class="reason">W2 · factor 1.7 · fast_reply · 14 asked<br>Wave 1 yield 0.45. Raising the safety factor.</div>
+<h2>Waves</h2><table><tr><th>Wave</th><th>Asked</th><th>Exp</th><th>Yes</th></tr><tr><td>1</td><td>31</td><td>15.6</td><td>7</td></tr><tr><td>2</td><td>14</td><td>8.5</td><td>0</td></tr></table></div>
+<div><h2>Replies</h2><table><tr><th>Time</th><th>Donor</th><th>Status</th></tr><tr><td>02:41</td><td>Leila S.</td><td class="st-yes">YES 7/12</td></tr><tr><td>02:38</td><td>Omar K.</td><td class="st-no">NO</td></tr><tr><td>02:35</td><td>Priya D.</td><td class="st-yes">YES 6/12</td></tr></table></div></div>
+</div></body></html>

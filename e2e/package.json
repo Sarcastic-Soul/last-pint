@@ -1,0 +1,15 @@
+{
+  "name": "last-pint-e2e",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "playwright test --project=mocked --project=layout-desktop --project=layout-mobile",
+    "test:live": "playwright test --project=live",
+    "test:all": "playwright test",
+    "report": "playwright show-report report"
+  },
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  },
+  "private": true
+}

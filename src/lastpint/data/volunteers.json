@@ -1,0 +1,2331 @@
+[
+{
+"id": "v000",
+"name": "Mateo G.",
+"skills": [
+"spanish",
+"truck",
+"driving"
+],
+"past_asks": 5,
+"past_yes": 2,
+"yes_rate": 0.8,
+"show_rate": 0.95,
+"reply_minutes": 10,
+"asks_30d": 0,
+"hero": true
+},
+{
+"id": "v001",
+"name": "Sara L.",
+"skills": [
+"spanish",
+"truck",
+"driving"
+],
+"past_asks": 4,
+"past_yes": 3,
+"yes_rate": 0.8,
+"show_rate": 0.95,
+"reply_minutes": 10,
+"asks_30d": 0,
+"hero": true
+},
+{
+"id": "v002",
+"name": "Bilal L.",
+"skills": [
+"first_aid"
+],
+"past_asks": 5,
+"past_yes": 2,
+"yes_rate": 0.47,
+"show_rate": 0.93,
+"reply_minutes": 180,
+"asks_30d": 2,
+"hero": false
+},
+{
+"id": "v003",
+"name": "Ivan B.",
+"skills": [
+"first_aid",
+"lifting",
+"spanish",
+"truck"
+],
+"past_asks": 10,
+"past_yes": 1,
+"yes_rate": 0.14,
+"show_rate": 0.86,
+"reply_minutes": 30,
+"asks_30d": 3,
+"hero": false
+},
+{
+"id": "v004",
+"name": "Hana A.",
+"skills": [
+"driving",
+"truck"
+],
+"past_asks": 7,
+"past_yes": 3,
+"yes_rate": 0.47,
+"show_rate": 0.87,
+"reply_minutes": 90,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v005",
+"name": "Pablo A.",
+"skills": [
+"driving",
+"kids",
+"tamil"
+],
+"past_asks": 6,
+"past_yes": 2,
+"yes_rate": 0.32,
+"show_rate": 0.63,
+"reply_minutes": 90,
+"asks_30d": 2,
+"hero": false
+},
+{
+"id": "v006",
+"name": "Nadia V.",
+"skills": [
+"spanish",
+"truck"
+],
+"past_asks": 13,
+"past_yes": 6,
+"yes_rate": 0.46,
+"show_rate": 0.92,
+"reply_minutes": 45,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v007",
+"name": "Amit P.",
+"skills": [
+"kids",
+"spanish",
+"tamil"
+],
+"past_asks": 14,
+"past_yes": 11,
+"yes_rate": 0.78,
+"show_rate": 0.81,
+"reply_minutes": 60,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v008",
+"name": "Nadia A.",
+"skills": [
+"cooking",
+"driving",
+"lifting"
+],
+"past_asks": 2,
+"past_yes": 0,
+"yes_rate": 0.23,
+"show_rate": 0.94,
+"reply_minutes": 120,
+"asks_30d": 3,
+"hero": false
+},
+{
+"id": "v009",
+"name": "Yusuf C.",
+"skills": [
+"first_aid",
+"lifting",
+"spanish",
+"truck"
+],
+"past_asks": 11,
+"past_yes": 5,
+"yes_rate": 0.44,
+"show_rate": 0.78,
+"reply_minutes": 240,
+"asks_30d": 2,
+"hero": false
+},
+{
+"id": "v010",
+"name": "Chidi B.",
+"skills": [
+"first_aid"
+],
+"past_asks": 7,
+"past_yes": 1,
+"yes_rate": 0.18,
+"show_rate": 0.93,
+"reply_minutes": 15,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v011",
+"name": "Tariq W.",
+"skills": [
+"hindi",
+"kids",
+"lifting"
+],
+"past_asks": 5,
+"past_yes": 3,
+"yes_rate": 0.54,
+"show_rate": 0.63,
+"reply_minutes": 240,
+"asks_30d": 2,
+"hero": false
+},
+{
+"id": "v012",
+"name": "Lina E.",
+"skills": [
+"driving",
+"spanish",
+"tamil",
+"truck"
+],
+"past_asks": 5,
+"past_yes": 1,
+"yes_rate": 0.26,
+"show_rate": 0.75,
+"reply_minutes": 60,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v013",
+"name": "Isha P.",
+"skills": [
+"lifting",
+"tamil"
+],
+"past_asks": 10,
+"past_yes": 6,
+"yes_rate": 0.55,
+"show_rate": 0.65,
+"reply_minutes": 60,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v014",
+"name": "Usha V.",
+"skills": [
+"hindi"
+],
+"past_asks": 14,
+"past_yes": 7,
+"yes_rate": 0.49,
+"show_rate": 0.72,
+"reply_minutes": 30,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v015",
+"name": "Anil K.",
+"skills": [
+"driving",
+"hindi",
+"spanish",
+"tamil",
+"truck"
+],
+"past_asks": 3,
+"past_yes": 1,
+"yes_rate": 0.24,
+"show_rate": 0.98,
+"reply_minutes": 45,
+"asks_30d": 3,
+"hero": false
+},
+{
+"id": "v016",
+"name": "Olu I.",
+"skills": [
+"lifting",
+"tamil"
+],
+"past_asks": 12,
+"past_yes": 5,
+"yes_rate": 0.45,
+"show_rate": 0.7,
+"reply_minutes": 60,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v017",
+"name": "Suresh I.",
+"skills": [
+"driving",
+"hindi",
+"kids"
+],
+"past_asks": 8,
+"past_yes": 5,
+"yes_rate": 0.66,
+"show_rate": 0.63,
+"reply_minutes": 90,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v018",
+"name": "Divya Y.",
+"skills": [
+"cooking",
+"hindi",
+"lifting",
+"spanish",
+"truck"
+],
+"past_asks": 3,
+"past_yes": 2,
+"yes_rate": 0.58,
+"show_rate": 0.84,
+"reply_minutes": 30,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v019",
+"name": "Ben N.",
+"skills": [
+"kids",
+"lifting"
+],
+"past_asks": 11,
+"past_yes": 4,
+"yes_rate": 0.35,
+"show_rate": 0.94,
+"reply_minutes": 10,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v020",
+"name": "Usha D.",
+"skills": [
+"tamil"
+],
+"past_asks": 9,
+"past_yes": 4,
+"yes_rate": 0.44,
+"show_rate": 0.86,
+"reply_minutes": 180,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v021",
+"name": "Isha R.",
+"skills": [
+"first_aid",
+"hindi",
+"spanish",
+"truck"
+],
+"past_asks": 9,
+"past_yes": 4,
+"yes_rate": 0.5,
+"show_rate": 0.75,
+"reply_minutes": 45,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v022",
+"name": "Chidi N.",
+"skills": [
+"cooking",
+"spanish"
+],
+"past_asks": 7,
+"past_yes": 1,
+"yes_rate": 0.17,
+"show_rate": 0.77,
+"reply_minutes": 15,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v023",
+"name": "Lina I.",
+"skills": [
+"spanish"
+],
+"past_asks": 14,
+"past_yes": 7,
+"yes_rate": 0.5,
+"show_rate": 0.95,
+"reply_minutes": 180,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v024",
+"name": "Farah Y.",
+"skills": [
+"cooking",
+"spanish",
+"truck"
+],
+"past_asks": 2,
+"past_yes": 1,
+"yes_rate": 0.57,
+"show_rate": 0.74,
+"reply_minutes": 20,
+"asks_30d": 3,
+"hero": false
+},
+{
+"id": "v025",
+"name": "Zoe B.",
+"skills": [
+"spanish"
+],
+"past_asks": 4,
+"past_yes": 1,
+"yes_rate": 0.23,
+"show_rate": 0.8,
+"reply_minutes": 30,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v026",
+"name": "Olu E.",
+"skills": [
+"first_aid",
+"hindi"
+],
+"past_asks": 9,
+"past_yes": 3,
+"yes_rate": 0.38,
+"show_rate": 0.93,
+"reply_minutes": 15,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v027",
+"name": "Suresh W.",
+"skills": [
+"kids",
+"spanish",
+"truck"
+],
+"past_asks": 6,
+"past_yes": 2,
+"yes_rate": 0.41,
+"show_rate": 0.72,
+"reply_minutes": 30,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v028",
+"name": "Rhea W.",
+"skills": [
+"kids"
+],
+"past_asks": 13,
+"past_yes": 6,
+"yes_rate": 0.45,
+"show_rate": 0.93,
+"reply_minutes": 30,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v029",
+"name": "Nikhil R.",
+"skills": [
+"hindi",
+"lifting"
+],
+"past_asks": 4,
+"past_yes": 2,
+"yes_rate": 0.61,
+"show_rate": 0.67,
+"reply_minutes": 90,
+"asks_30d": 3,
+"hero": false
+},
+{
+"id": "v030",
+"name": "Rhea P.",
+"skills": [
+"first_aid",
+"spanish",
+"truck"
+],
+"past_asks": 2,
+"past_yes": 1,
+"yes_rate": 0.43,
+"show_rate": 0.62,
+"reply_minutes": 20,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v031",
+"name": "Lina N.",
+"skills": [
+"kids",
+"tamil"
+],
+"past_asks": 13,
+"past_yes": 5,
+"yes_rate": 0.42,
+"show_rate": 0.85,
+"reply_minutes": 180,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v032",
+"name": "Yara A.",
+"skills": [
+"kids"
+],
+"past_asks": 11,
+"past_yes": 2,
+"yes_rate": 0.14,
+"show_rate": 0.94,
+"reply_minutes": 60,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v033",
+"name": "Rhea B.",
+"skills": [
+"cooking",
+"hindi",
+"kids",
+"spanish",
+"truck"
+],
+"past_asks": 14,
+"past_yes": 4,
+"yes_rate": 0.26,
+"show_rate": 0.74,
+"reply_minutes": 20,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v034",
+"name": "Kofi G.",
+"skills": [
+"first_aid"
+],
+"past_asks": 14,
+"past_yes": 5,
+"yes_rate": 0.33,
+"show_rate": 0.74,
+"reply_minutes": 90,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v035",
+"name": "Vikram R.",
+"skills": [
+"cooking",
+"tamil",
+"truck"
+],
+"past_asks": 3,
+"past_yes": 1,
+"yes_rate": 0.44,
+"show_rate": 0.89,
+"reply_minutes": 90,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v036",
+"name": "Nadia J.",
+"skills": [
+"kids",
+"spanish",
+"truck"
+],
+"past_asks": 2,
+"past_yes": 1,
+"yes_rate": 0.53,
+"show_rate": 0.92,
+"reply_minutes": 60,
+"asks_30d": 3,
+"hero": false
+},
+{
+"id": "v037",
+"name": "Carlos K.",
+"skills": [
+"kids"
+],
+"past_asks": 12,
+"past_yes": 7,
+"yes_rate": 0.6,
+"show_rate": 0.93,
+"reply_minutes": 180,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v038",
+"name": "Elena S.",
+"skills": [
+"first_aid",
+"hindi"
+],
+"past_asks": 7,
+"past_yes": 3,
+"yes_rate": 0.41,
+"show_rate": 0.71,
+"reply_minutes": 30,
+"asks_30d": 3,
+"hero": false
+},
+{
+"id": "v039",
+"name": "Maya I.",
+"skills": [
+"cooking",
+"kids",
+"spanish",
+"truck"
+],
+"past_asks": 6,
+"past_yes": 2,
+"yes_rate": 0.29,
+"show_rate": 0.96,
+"reply_minutes": 10,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v040",
+"name": "Suresh T.",
+"skills": [
+"driving",
+"kids",
+"spanish"
+],
+"past_asks": 7,
+"past_yes": 2,
+"yes_rate": 0.3,
+"show_rate": 0.73,
+"reply_minutes": 10,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v041",
+"name": "Femi T.",
+"skills": [
+"driving",
+"lifting",
+"tamil"
+],
+"past_asks": 12,
+"past_yes": 5,
+"yes_rate": 0.4,
+"show_rate": 0.83,
+"reply_minutes": 10,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v042",
+"name": "Tariq S.",
+"skills": [
+"hindi",
+"spanish",
+"truck"
+],
+"past_asks": 10,
+"past_yes": 4,
+"yes_rate": 0.45,
+"show_rate": 0.91,
+"reply_minutes": 240,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v043",
+"name": "Wen Y.",
+"skills": [
+"driving"
+],
+"past_asks": 12,
+"past_yes": 4,
+"yes_rate": 0.33,
+"show_rate": 0.76,
+"reply_minutes": 10,
+"asks_30d": 2,
+"hero": false
+},
+{
+"id": "v044",
+"name": "Gita G.",
+"skills": [
+"cooking",
+"truck"
+],
+"past_asks": 14,
+"past_yes": 2,
+"yes_rate": 0.17,
+"show_rate": 0.72,
+"reply_minutes": 30,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v045",
+"name": "Carlos A.",
+"skills": [
+"cooking",
+"driving",
+"spanish",
+"truck"
+],
+"past_asks": 8,
+"past_yes": 2,
+"yes_rate": 0.28,
+"show_rate": 0.65,
+"reply_minutes": 15,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v046",
+"name": "Amit J.",
+"skills": [
+"cooking",
+"tamil"
+],
+"past_asks": 9,
+"past_yes": 6,
+"yes_rate": 0.69,
+"show_rate": 0.75,
+"reply_minutes": 10,
+"asks_30d": 3,
+"hero": false
+},
+{
+"id": "v047",
+"name": "Meera H.",
+"skills": [
+"cooking"
+],
+"past_asks": 6,
+"past_yes": 2,
+"yes_rate": 0.31,
+"show_rate": 0.71,
+"reply_minutes": 30,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v048",
+"name": "Bilal W.",
+"skills": [
+"kids",
+"spanish",
+"truck"
+],
+"past_asks": 13,
+"past_yes": 2,
+"yes_rate": 0.18,
+"show_rate": 0.76,
+"reply_minutes": 30,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v049",
+"name": "Ravi E.",
+"skills": [
+"cooking",
+"first_aid",
+"spanish"
+],
+"past_asks": 14,
+"past_yes": 8,
+"yes_rate": 0.55,
+"show_rate": 0.97,
+"reply_minutes": 90,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v050",
+"name": "Bea P.",
+"skills": [
+"kids"
+],
+"past_asks": 13,
+"past_yes": 8,
+"yes_rate": 0.58,
+"show_rate": 0.9,
+"reply_minutes": 30,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v051",
+"name": "Femi W.",
+"skills": [
+"lifting",
+"spanish",
+"truck"
+],
+"past_asks": 5,
+"past_yes": 0,
+"yes_rate": 0.08,
+"show_rate": 0.65,
+"reply_minutes": 90,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v052",
+"name": "Gita C.",
+"skills": [
+"first_aid",
+"hindi",
+"spanish"
+],
+"past_asks": 12,
+"past_yes": 7,
+"yes_rate": 0.59,
+"show_rate": 0.83,
+"reply_minutes": 30,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v053",
+"name": "Usha V.",
+"skills": [
+"spanish"
+],
+"past_asks": 8,
+"past_yes": 2,
+"yes_rate": 0.28,
+"show_rate": 0.94,
+"reply_minutes": 45,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v054",
+"name": "Kavya M.",
+"skills": [
+"first_aid",
+"spanish",
+"truck"
+],
+"past_asks": 4,
+"past_yes": 1,
+"yes_rate": 0.27,
+"show_rate": 0.68,
+"reply_minutes": 120,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v055",
+"name": "Ravi K.",
+"skills": [
+"kids",
+"tamil",
+"truck"
+],
+"past_asks": 8,
+"past_yes": 4,
+"yes_rate": 0.55,
+"show_rate": 0.81,
+"reply_minutes": 120,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v056",
+"name": "Zara C.",
+"skills": [
+"driving",
+"kids",
+"lifting"
+],
+"past_asks": 2,
+"past_yes": 1,
+"yes_rate": 0.33,
+"show_rate": 0.63,
+"reply_minutes": 15,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v057",
+"name": "Nikhil C.",
+"skills": [
+"first_aid",
+"spanish",
+"truck"
+],
+"past_asks": 13,
+"past_yes": 6,
+"yes_rate": 0.48,
+"show_rate": 0.84,
+"reply_minutes": 240,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v058",
+"name": "Yusuf P.",
+"skills": [
+"first_aid",
+"spanish"
+],
+"past_asks": 3,
+"past_yes": 2,
+"yes_rate": 0.5,
+"show_rate": 0.69,
+"reply_minutes": 15,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v059",
+"name": "Pooja B.",
+"skills": [
+"kids",
+"lifting",
+"spanish"
+],
+"past_asks": 13,
+"past_yes": 6,
+"yes_rate": 0.5,
+"show_rate": 0.78,
+"reply_minutes": 15,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v060",
+"name": "Pablo N.",
+"skills": [
+"cooking",
+"driving",
+"spanish",
+"truck"
+],
+"past_asks": 3,
+"past_yes": 1,
+"yes_rate": 0.46,
+"show_rate": 0.98,
+"reply_minutes": 30,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v061",
+"name": "Neha B.",
+"skills": [
+"cooking",
+"kids"
+],
+"past_asks": 8,
+"past_yes": 4,
+"yes_rate": 0.56,
+"show_rate": 0.91,
+"reply_minutes": 30,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v062",
+"name": "Yusuf T.",
+"skills": [
+"truck"
+],
+"past_asks": 12,
+"past_yes": 7,
+"yes_rate": 0.55,
+"show_rate": 0.91,
+"reply_minutes": 180,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v063",
+"name": "Bina C.",
+"skills": [
+"driving",
+"spanish",
+"truck"
+],
+"past_asks": 5,
+"past_yes": 3,
+"yes_rate": 0.57,
+"show_rate": 0.8,
+"reply_minutes": 45,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v064",
+"name": "Nikhil S.",
+"skills": [
+"lifting",
+"tamil"
+],
+"past_asks": 10,
+"past_yes": 4,
+"yes_rate": 0.4,
+"show_rate": 0.72,
+"reply_minutes": 45,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v065",
+"name": "Varun B.",
+"skills": [
+"driving",
+"lifting"
+],
+"past_asks": 7,
+"past_yes": 3,
+"yes_rate": 0.4,
+"show_rate": 0.83,
+"reply_minutes": 45,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v066",
+"name": "Tomas W.",
+"skills": [
+"lifting",
+"spanish",
+"tamil",
+"truck"
+],
+"past_asks": 9,
+"past_yes": 3,
+"yes_rate": 0.38,
+"show_rate": 0.87,
+"reply_minutes": 15,
+"asks_30d": 2,
+"hero": false
+},
+{
+"id": "v067",
+"name": "Varun W.",
+"skills": [
+"hindi",
+"kids",
+"tamil"
+],
+"past_asks": 13,
+"past_yes": 7,
+"yes_rate": 0.55,
+"show_rate": 0.68,
+"reply_minutes": 10,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v068",
+"name": "Ivan H.",
+"skills": [
+"first_aid"
+],
+"past_asks": 11,
+"past_yes": 9,
+"yes_rate": 0.78,
+"show_rate": 0.9,
+"reply_minutes": 180,
+"asks_30d": 2,
+"hero": false
+},
+{
+"id": "v069",
+"name": "Gita W.",
+"skills": [
+"cooking",
+"lifting",
+"spanish",
+"truck"
+],
+"past_asks": 8,
+"past_yes": 5,
+"yes_rate": 0.57,
+"show_rate": 0.75,
+"reply_minutes": 60,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v070",
+"name": "Dev R.",
+"skills": [
+"lifting",
+"truck"
+],
+"past_asks": 8,
+"past_yes": 4,
+"yes_rate": 0.46,
+"show_rate": 0.88,
+"reply_minutes": 180,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v071",
+"name": "Tomas S.",
+"skills": [
+"cooking"
+],
+"past_asks": 4,
+"past_yes": 2,
+"yes_rate": 0.56,
+"show_rate": 0.78,
+"reply_minutes": 45,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v072",
+"name": "Tariq N.",
+"skills": [
+"hindi",
+"lifting",
+"spanish",
+"truck"
+],
+"past_asks": 3,
+"past_yes": 0,
+"yes_rate": 0.08,
+"show_rate": 0.66,
+"reply_minutes": 240,
+"asks_30d": 2,
+"hero": false
+},
+{
+"id": "v073",
+"name": "Hugo Y.",
+"skills": [
+"kids",
+"spanish"
+],
+"past_asks": 12,
+"past_yes": 5,
+"yes_rate": 0.41,
+"show_rate": 0.75,
+"reply_minutes": 15,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v074",
+"name": "Lina N.",
+"skills": [
+"driving",
+"kids"
+],
+"past_asks": 9,
+"past_yes": 2,
+"yes_rate": 0.23,
+"show_rate": 0.78,
+"reply_minutes": 20,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v075",
+"name": "Gopal W.",
+"skills": [
+"driving",
+"lifting",
+"spanish",
+"truck"
+],
+"past_asks": 11,
+"past_yes": 3,
+"yes_rate": 0.26,
+"show_rate": 0.85,
+"reply_minutes": 10,
+"asks_30d": 2,
+"hero": false
+},
+{
+"id": "v076",
+"name": "Carlos J.",
+"skills": [
+"spanish"
+],
+"past_asks": 5,
+"past_yes": 2,
+"yes_rate": 0.47,
+"show_rate": 0.87,
+"reply_minutes": 60,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v077",
+"name": "Imran K.",
+"skills": [
+"driving",
+"first_aid",
+"truck"
+],
+"past_asks": 10,
+"past_yes": 5,
+"yes_rate": 0.52,
+"show_rate": 0.8,
+"reply_minutes": 45,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v078",
+"name": "Kofi G.",
+"skills": [
+"spanish",
+"truck"
+],
+"past_asks": 3,
+"past_yes": 0,
+"yes_rate": 0.09,
+"show_rate": 0.89,
+"reply_minutes": 20,
+"asks_30d": 3,
+"hero": false
+},
+{
+"id": "v079",
+"name": "Jamal I.",
+"skills": [
+"cooking",
+"kids"
+],
+"past_asks": 4,
+"past_yes": 2,
+"yes_rate": 0.56,
+"show_rate": 0.77,
+"reply_minutes": 30,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v080",
+"name": "Pooja K.",
+"skills": [
+"cooking"
+],
+"past_asks": 2,
+"past_yes": 1,
+"yes_rate": 0.73,
+"show_rate": 0.85,
+"reply_minutes": 30,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v081",
+"name": "Rahul M.",
+"skills": [
+"kids",
+"spanish",
+"tamil",
+"truck"
+],
+"past_asks": 9,
+"past_yes": 6,
+"yes_rate": 0.66,
+"show_rate": 0.89,
+"reply_minutes": 180,
+"asks_30d": 3,
+"hero": false
+},
+{
+"id": "v082",
+"name": "Omar L.",
+"skills": [
+"first_aid",
+"lifting",
+"truck"
+],
+"past_asks": 14,
+"past_yes": 4,
+"yes_rate": 0.27,
+"show_rate": 0.75,
+"reply_minutes": 60,
+"asks_30d": 3,
+"hero": false
+},
+{
+"id": "v083",
+"name": "Lina R.",
+"skills": [
+"first_aid",
+"hindi",
+"tamil"
+],
+"past_asks": 4,
+"past_yes": 3,
+"yes_rate": 0.65,
+"show_rate": 0.95,
+"reply_minutes": 120,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v084",
+"name": "Jonah T.",
+"skills": [
+"cooking",
+"spanish",
+"truck"
+],
+"past_asks": 2,
+"past_yes": 1,
+"yes_rate": 0.29,
+"show_rate": 0.9,
+"reply_minutes": 10,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v085",
+"name": "Asha T.",
+"skills": [
+"hindi",
+"tamil"
+],
+"past_asks": 11,
+"past_yes": 6,
+"yes_rate": 0.55,
+"show_rate": 0.69,
+"reply_minutes": 45,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v086",
+"name": "Bilal V.",
+"skills": [
+"hindi"
+],
+"past_asks": 9,
+"past_yes": 4,
+"yes_rate": 0.39,
+"show_rate": 0.71,
+"reply_minutes": 60,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v087",
+"name": "Chidi Y.",
+"skills": [
+"hindi",
+"spanish",
+"truck"
+],
+"past_asks": 12,
+"past_yes": 4,
+"yes_rate": 0.33,
+"show_rate": 0.78,
+"reply_minutes": 180,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v088",
+"name": "Ravi B.",
+"skills": [
+"cooking",
+"hindi",
+"truck"
+],
+"past_asks": 4,
+"past_yes": 2,
+"yes_rate": 0.58,
+"show_rate": 0.84,
+"reply_minutes": 90,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v089",
+"name": "Jonah S.",
+"skills": [
+"driving",
+"hindi"
+],
+"past_asks": 8,
+"past_yes": 5,
+"yes_rate": 0.67,
+"show_rate": 0.95,
+"reply_minutes": 180,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v090",
+"name": "Quinn T.",
+"skills": [
+"cooking",
+"driving",
+"spanish",
+"truck"
+],
+"past_asks": 9,
+"past_yes": 2,
+"yes_rate": 0.22,
+"show_rate": 0.8,
+"reply_minutes": 15,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v091",
+"name": "Hugo L.",
+"skills": [
+"kids",
+"spanish",
+"truck"
+],
+"past_asks": 3,
+"past_yes": 1,
+"yes_rate": 0.33,
+"show_rate": 0.75,
+"reply_minutes": 15,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v092",
+"name": "Meera E.",
+"skills": [
+"cooking",
+"driving",
+"kids"
+],
+"past_asks": 11,
+"past_yes": 5,
+"yes_rate": 0.47,
+"show_rate": 0.89,
+"reply_minutes": 45,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v093",
+"name": "Isha A.",
+"skills": [
+"cooking",
+"lifting",
+"spanish",
+"truck"
+],
+"past_asks": 2,
+"past_yes": 1,
+"yes_rate": 0.53,
+"show_rate": 0.84,
+"reply_minutes": 45,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v094",
+"name": "Rhea K.",
+"skills": [
+"lifting",
+"spanish",
+"tamil"
+],
+"past_asks": 13,
+"past_yes": 4,
+"yes_rate": 0.3,
+"show_rate": 0.81,
+"reply_minutes": 90,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v095",
+"name": "Tomas T.",
+"skills": [
+"first_aid",
+"tamil"
+],
+"past_asks": 9,
+"past_yes": 7,
+"yes_rate": 0.81,
+"show_rate": 0.9,
+"reply_minutes": 15,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v096",
+"name": "Asha R.",
+"skills": [
+"cooking",
+"kids",
+"spanish",
+"truck"
+],
+"past_asks": 8,
+"past_yes": 2,
+"yes_rate": 0.23,
+"show_rate": 0.66,
+"reply_minutes": 15,
+"asks_30d": 3,
+"hero": false
+},
+{
+"id": "v097",
+"name": "Kenji I.",
+"skills": [
+"hindi"
+],
+"past_asks": 12,
+"past_yes": 3,
+"yes_rate": 0.27,
+"show_rate": 0.65,
+"reply_minutes": 60,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v098",
+"name": "Priya J.",
+"skills": [
+"cooking",
+"lifting",
+"truck"
+],
+"past_asks": 3,
+"past_yes": 1,
+"yes_rate": 0.46,
+"show_rate": 0.78,
+"reply_minutes": 240,
+"asks_30d": 2,
+"hero": false
+},
+{
+"id": "v099",
+"name": "Maya J.",
+"skills": [
+"first_aid",
+"spanish",
+"truck"
+],
+"past_asks": 7,
+"past_yes": 4,
+"yes_rate": 0.57,
+"show_rate": 0.82,
+"reply_minutes": 240,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v100",
+"name": "Lucas L.",
+"skills": [
+"driving"
+],
+"past_asks": 8,
+"past_yes": 3,
+"yes_rate": 0.37,
+"show_rate": 0.8,
+"reply_minutes": 90,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v101",
+"name": "Ben J.",
+"skills": [
+"cooking"
+],
+"past_asks": 6,
+"past_yes": 3,
+"yes_rate": 0.42,
+"show_rate": 0.68,
+"reply_minutes": 60,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v102",
+"name": "Elena N.",
+"skills": [
+"lifting",
+"spanish",
+"truck"
+],
+"past_asks": 5,
+"past_yes": 2,
+"yes_rate": 0.32,
+"show_rate": 0.77,
+"reply_minutes": 240,
+"asks_30d": 2,
+"hero": false
+},
+{
+"id": "v103",
+"name": "Lucas H.",
+"skills": [
+"cooking"
+],
+"past_asks": 4,
+"past_yes": 2,
+"yes_rate": 0.46,
+"show_rate": 0.77,
+"reply_minutes": 120,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v104",
+"name": "Imran C.",
+"skills": [
+"driving",
+"kids"
+],
+"past_asks": 2,
+"past_yes": 1,
+"yes_rate": 0.38,
+"show_rate": 0.85,
+"reply_minutes": 10,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v105",
+"name": "Joon P.",
+"skills": [
+"first_aid",
+"spanish",
+"truck"
+],
+"past_asks": 12,
+"past_yes": 5,
+"yes_rate": 0.42,
+"show_rate": 0.93,
+"reply_minutes": 10,
+"asks_30d": 3,
+"hero": false
+},
+{
+"id": "v106",
+"name": "Meera E.",
+"skills": [
+"driving",
+"lifting"
+],
+"past_asks": 9,
+"past_yes": 5,
+"yes_rate": 0.59,
+"show_rate": 0.85,
+"reply_minutes": 20,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v107",
+"name": "Jamal R.",
+"skills": [
+"hindi",
+"kids",
+"tamil"
+],
+"past_asks": 3,
+"past_yes": 1,
+"yes_rate": 0.44,
+"show_rate": 0.89,
+"reply_minutes": 20,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v108",
+"name": "Kavya G.",
+"skills": [
+"cooking",
+"driving",
+"lifting",
+"spanish",
+"truck"
+],
+"past_asks": 7,
+"past_yes": 1,
+"yes_rate": 0.2,
+"show_rate": 0.87,
+"reply_minutes": 15,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v109",
+"name": "Hugo T.",
+"skills": [
+"tamil"
+],
+"past_asks": 9,
+"past_yes": 3,
+"yes_rate": 0.31,
+"show_rate": 0.93,
+"reply_minutes": 180,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v110",
+"name": "Suresh R.",
+"skills": [
+"truck"
+],
+"past_asks": 7,
+"past_yes": 4,
+"yes_rate": 0.63,
+"show_rate": 0.92,
+"reply_minutes": 120,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v111",
+"name": "Chen T.",
+"skills": [
+"cooking",
+"spanish",
+"tamil",
+"truck"
+],
+"past_asks": 9,
+"past_yes": 5,
+"yes_rate": 0.52,
+"show_rate": 0.73,
+"reply_minutes": 10,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v112",
+"name": "Maya J.",
+"skills": [
+"kids"
+],
+"past_asks": 13,
+"past_yes": 6,
+"yes_rate": 0.48,
+"show_rate": 0.85,
+"reply_minutes": 10,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v113",
+"name": "Fatima W.",
+"skills": [
+"hindi",
+"lifting"
+],
+"past_asks": 14,
+"past_yes": 6,
+"yes_rate": 0.41,
+"show_rate": 0.85,
+"reply_minutes": 90,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v114",
+"name": "Isha J.",
+"skills": [
+"hindi",
+"spanish",
+"truck"
+],
+"past_asks": 3,
+"past_yes": 2,
+"yes_rate": 0.52,
+"show_rate": 0.87,
+"reply_minutes": 20,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v115",
+"name": "Amit L.",
+"skills": [
+"driving",
+"spanish"
+],
+"past_asks": 10,
+"past_yes": 2,
+"yes_rate": 0.21,
+"show_rate": 0.85,
+"reply_minutes": 120,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v116",
+"name": "Kofi V.",
+"skills": [
+"kids"
+],
+"past_asks": 12,
+"past_yes": 3,
+"yes_rate": 0.22,
+"show_rate": 0.84,
+"reply_minutes": 120,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v117",
+"name": "Kavya W.",
+"skills": [
+"driving",
+"lifting",
+"spanish",
+"truck"
+],
+"past_asks": 12,
+"past_yes": 3,
+"yes_rate": 0.25,
+"show_rate": 0.81,
+"reply_minutes": 180,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v118",
+"name": "Sana A.",
+"skills": [
+"kids",
+"lifting",
+"tamil"
+],
+"past_asks": 11,
+"past_yes": 2,
+"yes_rate": 0.22,
+"show_rate": 0.85,
+"reply_minutes": 10,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v119",
+"name": "Aarav V.",
+"skills": [
+"first_aid",
+"tamil"
+],
+"past_asks": 4,
+"past_yes": 1,
+"yes_rate": 0.32,
+"show_rate": 0.79,
+"reply_minutes": 180,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v120",
+"name": "Olu P.",
+"skills": [
+"cooking",
+"spanish",
+"truck"
+],
+"past_asks": 13,
+"past_yes": 3,
+"yes_rate": 0.2,
+"show_rate": 0.9,
+"reply_minutes": 15,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v121",
+"name": "Varun L.",
+"skills": [
+"hindi"
+],
+"past_asks": 10,
+"past_yes": 3,
+"yes_rate": 0.29,
+"show_rate": 0.69,
+"reply_minutes": 90,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v122",
+"name": "Yara A.",
+"skills": [
+"hindi",
+"tamil"
+],
+"past_asks": 10,
+"past_yes": 2,
+"yes_rate": 0.17,
+"show_rate": 0.79,
+"reply_minutes": 10,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v123",
+"name": "Yusuf M.",
+"skills": [
+"first_aid",
+"kids",
+"spanish",
+"truck"
+],
+"past_asks": 9,
+"past_yes": 6,
+"yes_rate": 0.63,
+"show_rate": 0.77,
+"reply_minutes": 45,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v124",
+"name": "Aarav G.",
+"skills": [
+"hindi",
+"kids",
+"truck"
+],
+"past_asks": 4,
+"past_yes": 1,
+"yes_rate": 0.26,
+"show_rate": 0.89,
+"reply_minutes": 240,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v125",
+"name": "Kofi N.",
+"skills": [
+"first_aid",
+"lifting",
+"spanish"
+],
+"past_asks": 10,
+"past_yes": 5,
+"yes_rate": 0.48,
+"show_rate": 0.86,
+"reply_minutes": 240,
+"asks_30d": 3,
+"hero": false
+},
+{
+"id": "v126",
+"name": "Meera V.",
+"skills": [
+"spanish",
+"tamil",
+"truck"
+],
+"past_asks": 12,
+"past_yes": 6,
+"yes_rate": 0.5,
+"show_rate": 0.83,
+"reply_minutes": 240,
+"asks_30d": 2,
+"hero": false
+},
+{
+"id": "v127",
+"name": "Kenji R.",
+"skills": [
+"cooking",
+"first_aid",
+"spanish"
+],
+"past_asks": 2,
+"past_yes": 1,
+"yes_rate": 0.5,
+"show_rate": 0.85,
+"reply_minutes": 180,
+"asks_30d": 2,
+"hero": false
+},
+{
+"id": "v128",
+"name": "Jamal H.",
+"skills": [
+"hindi",
+"lifting"
+],
+"past_asks": 3,
+"past_yes": 1,
+"yes_rate": 0.4,
+"show_rate": 0.93,
+"reply_minutes": 20,
+"asks_30d": 3,
+"hero": false
+},
+{
+"id": "v129",
+"name": "Cyrus R.",
+"skills": [
+"cooking",
+"first_aid",
+"hindi",
+"spanish",
+"truck"
+],
+"past_asks": 5,
+"past_yes": 4,
+"yes_rate": 0.8,
+"show_rate": 0.97,
+"reply_minutes": 180,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v130",
+"name": "Yusuf C.",
+"skills": [
+"hindi",
+"lifting",
+"tamil"
+],
+"past_asks": 9,
+"past_yes": 4,
+"yes_rate": 0.48,
+"show_rate": 0.81,
+"reply_minutes": 120,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v131",
+"name": "Suresh M.",
+"skills": [
+"first_aid",
+"spanish"
+],
+"past_asks": 7,
+"past_yes": 2,
+"yes_rate": 0.23,
+"show_rate": 0.98,
+"reply_minutes": 120,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v132",
+"name": "Gaurav T.",
+"skills": [
+"first_aid",
+"spanish",
+"tamil",
+"truck"
+],
+"past_asks": 7,
+"past_yes": 4,
+"yes_rate": 0.51,
+"show_rate": 0.79,
+"reply_minutes": 45,
+"asks_30d": 3,
+"hero": false
+},
+{
+"id": "v133",
+"name": "Sana T.",
+"skills": [
+"first_aid",
+"tamil"
+],
+"past_asks": 5,
+"past_yes": 4,
+"yes_rate": 0.8,
+"show_rate": 0.83,
+"reply_minutes": 60,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v134",
+"name": "Kiran J.",
+"skills": [
+"cooking",
+"driving",
+"lifting"
+],
+"past_asks": 12,
+"past_yes": 6,
+"yes_rate": 0.5,
+"show_rate": 0.67,
+"reply_minutes": 180,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v135",
+"name": "Varun C.",
+"skills": [
+"kids",
+"spanish",
+"truck"
+],
+"past_asks": 9,
+"past_yes": 2,
+"yes_rate": 0.24,
+"show_rate": 0.93,
+"reply_minutes": 90,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v136",
+"name": "Cyrus N.",
+"skills": [
+"first_aid"
+],
+"past_asks": 4,
+"past_yes": 1,
+"yes_rate": 0.26,
+"show_rate": 0.82,
+"reply_minutes": 120,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v137",
+"name": "Kiran W.",
+"skills": [
+"driving",
+"kids",
+"lifting"
+],
+"past_asks": 9,
+"past_yes": 2,
+"yes_rate": 0.23,
+"show_rate": 0.79,
+"reply_minutes": 180,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v138",
+"name": "Arjun K.",
+"skills": [
+"hindi",
+"lifting",
+"spanish",
+"truck"
+],
+"past_asks": 12,
+"past_yes": 10,
+"yes_rate": 0.81,
+"show_rate": 0.97,
+"reply_minutes": 30,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v139",
+"name": "Jaya I.",
+"skills": [
+"cooking",
+"truck"
+],
+"past_asks": 14,
+"past_yes": 9,
+"yes_rate": 0.61,
+"show_rate": 0.72,
+"reply_minutes": 120,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v140",
+"name": "Deepa I.",
+"skills": [
+"driving",
+"first_aid",
+"lifting"
+],
+"past_asks": 6,
+"past_yes": 4,
+"yes_rate": 0.59,
+"show_rate": 0.77,
+"reply_minutes": 20,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v141",
+"name": "Ravi I.",
+"skills": [
+"spanish",
+"tamil",
+"truck"
+],
+"past_asks": 8,
+"past_yes": 1,
+"yes_rate": 0.18,
+"show_rate": 0.86,
+"reply_minutes": 60,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v142",
+"name": "Bilal T.",
+"skills": [
+"cooking",
+"spanish"
+],
+"past_asks": 7,
+"past_yes": 5,
+"yes_rate": 0.73,
+"show_rate": 0.98,
+"reply_minutes": 20,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v143",
+"name": "Ben Y.",
+"skills": [
+"driving",
+"first_aid",
+"lifting"
+],
+"past_asks": 4,
+"past_yes": 2,
+"yes_rate": 0.38,
+"show_rate": 0.76,
+"reply_minutes": 240,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v144",
+"name": "Zara B.",
+"skills": [
+"hindi",
+"lifting",
+"spanish",
+"truck"
+],
+"past_asks": 3,
+"past_yes": 1,
+"yes_rate": 0.29,
+"show_rate": 0.82,
+"reply_minutes": 240,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v145",
+"name": "Ines M.",
+"skills": [
+"first_aid",
+"truck"
+],
+"past_asks": 11,
+"past_yes": 6,
+"yes_rate": 0.5,
+"show_rate": 0.8,
+"reply_minutes": 120,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v146",
+"name": "Nadia H.",
+"skills": [
+"lifting"
+],
+"past_asks": 9,
+"past_yes": 4,
+"yes_rate": 0.39,
+"show_rate": 0.72,
+"reply_minutes": 240,
+"asks_30d": 0,
+"hero": false
+},
+{
+"id": "v147",
+"name": "Omar J.",
+"skills": [
+"spanish",
+"truck"
+],
+"past_asks": 2,
+"past_yes": 1,
+"yes_rate": 0.56,
+"show_rate": 0.86,
+"reply_minutes": 60,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v148",
+"name": "Jonah G.",
+"skills": [
+"cooking"
+],
+"past_asks": 10,
+"past_yes": 2,
+"yes_rate": 0.23,
+"show_rate": 0.71,
+"reply_minutes": 240,
+"asks_30d": 1,
+"hero": false
+},
+{
+"id": "v149",
+"name": "Rhea V.",
+"skills": [
+"driving",
+"hindi"
+],
+"past_asks": 8,
+"past_yes": 3,
+"yes_rate": 0.4,
+"show_rate": 0.72,
+"reply_minutes": 45,
+"asks_30d": 1,
+"hero": false
+}
+]

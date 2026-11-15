@@ -1,0 +1,12 @@
+.venv/
+.env
+.aws-sam/
+__pycache__/
+*.pyc
+.pytest_cache/
+samconfig.toml
+node_modules/
+.playwright-mcp/
+e2e/test-results/
+e2e/report/
+e2e/shots/
