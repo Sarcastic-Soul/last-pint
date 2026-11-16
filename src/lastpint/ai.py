@@ -4,7 +4,8 @@ Two jobs:
 - parse_need: turn a coordinator's sentence into a structured need.
 - plan_wave: decide how many donors to ask next, and which ones.
 
-The model only proposes. Code in guard.py checks every answer against hard rules.
+The model only proposes. Code checks every answer against hard rules
+(handlers.api.validate_parsed for needs, planner.guard_policy for waves).
 Both calls use the Converse API with a forced tool call, so the answer is JSON.
 """
 

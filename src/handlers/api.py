@@ -126,7 +126,12 @@ def validate_parsed(p: dict, now: datetime) -> tuple[dict | None, str | None]:
     if kind not in ("blood", "volunteer"):
         return None, "Is this for blood donors or for volunteers?"
     count = p.get("count")
-    if not isinstance(count, int) or count < 1:
+    # Models sometimes return 12.0 or "12" instead of 12.
+    if isinstance(count, float) and count.is_integer():
+        count = int(count)
+    elif isinstance(count, str) and count.strip().isdigit():
+        count = int(count.strip())
+    if isinstance(count, bool) or not isinstance(count, int) or count < 1:
         return None, "How many people do you need?"
     if count > config.MAX_COUNT:
         return None, f"This demo handles up to {config.MAX_COUNT} people per need. Can you ask for {config.MAX_COUNT} or fewer?"
@@ -201,8 +206,20 @@ def create_need(event) -> dict:
     store.put_need(need)
     store.add_event(need_id, f"Need created: {mailer.need_label(need)} by {mailer.when_text(need)}"
                              f"{' at ' + need['location'] if need.get('location') else ''}. Read by {usage['model']}.", "info")
-    _sfn_client().start_execution(stateMachineArn=config.STATE_MACHINE_ARN, name=need_id,
-                                  input=json.dumps({"needId": need_id}))
+    try:
+        _sfn_client().start_execution(stateMachineArn=config.STATE_MACHINE_ARN, name=need_id,
+                                      input=json.dumps({"needId": need_id}))
+    except Exception:  # noqa: BLE001
+        # Without a workflow the board would say "planning wave 1" forever. Close the need instead.
+        log.exception("start_execution failed for %s", need_id)
+        store.table().update_item(
+            Key={"pk": f"NEED#{need_id}", "sk": "META"},
+            UpdateExpression="SET #s = :short, finishedAt = :t",
+            ExpressionAttributeNames={"#s": "status"},
+            ExpressionAttributeValues={":short": "SHORT", ":t": int(time.time())},
+        )
+        store.add_event(need_id, "The workflow could not start, so no one was asked.", "guard")
+        return _json(503, {"error": "unavailable", "message": "Could not start the workflow. Try again in a minute."})
     return _json(201, {"id": need_id, "url": f"/n/{need_id}", "need": fields})
 
 

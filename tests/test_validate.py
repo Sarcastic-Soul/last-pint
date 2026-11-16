@@ -45,3 +45,15 @@ def test_blood_needs_type():
 def test_volunteer_skills_cleaned():
     need, q = validate_parsed(parsed(kind="volunteer", blood_type=None, skills=["Spanish", "truck!!", "<b>"]), NOW)
     assert q is None and need["skills"] == ["spanish", "truck", "b"]
+
+
+def test_count_as_float_or_string():
+    for c in (12.0, "12", " 12 "):
+        need, q = validate_parsed(parsed(count=c), NOW)
+        assert q is None and need["count"] == 12
+
+
+def test_count_rejects_bool_and_fraction():
+    for c in (True, 2.5, "a few"):
+        _, q = validate_parsed(parsed(count=c), NOW)
+        assert q

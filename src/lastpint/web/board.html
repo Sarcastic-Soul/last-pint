@@ -177,7 +177,7 @@ function render(d){
   $("org").textContent = `${n.kind === "blood" ? "City Blood Bank" : (n.location || "Volunteer need")} · need ${n.id}`;
   $("title").textContent = `${n.label}, by ${n.when}`;
   $("quote").textContent = `“${n.text}”`;
-  $("meta").innerHTML = [n.location ? `<span>${esc(n.location)}</span>` : "", `<span>${n.status !== "OPEN" ? "finished with " + n.hoursLeft + " h to spare" : n.hoursLeft > 0 ? n.hoursLeft + " h left" : "deadline passed"}</span>`, `<span>wave ${n.waveNo} of ${n.maxWaves}</span>`].join("");
+  $("meta").innerHTML = [n.location ? `<span>${esc(n.location)}</span>` : "", `<span>${n.hoursLeft <= 0 ? "deadline passed" : n.status !== "OPEN" ? "finished with " + n.hoursLeft + " h to spare" : n.hoursLeft + " h left"}</span>`, `<span>wave ${n.waveNo} of ${n.maxWaves}</span>`].join("");
   $("clock").textContent = `Demo clock ${n.demoNow} · 1 s = ${Math.round(n.scale/60)} min`;
   $("num").innerHTML = `${n.filled}<span>/${n.count}</span>`;
   const p = $("pints"); p.style.setProperty("--n", n.count <= 12 ? n.count : Math.ceil(n.count / 2));

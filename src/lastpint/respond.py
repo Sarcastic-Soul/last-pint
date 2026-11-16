@@ -116,10 +116,28 @@ def respond(need_id: str, key: str, answer: str, simulated: bool = False) -> dic
 
     need = store.get_need(need_id)
     store.add_event(need_id, f"{who} said yes. {need['filled']}/{need['count']} booked", "yes")
-    if need["filled"] >= need["count"]:
+    if need["filled"] >= need["count"] and _claim_full_notice(need_id):
         store.add_event(need_id, f"All {need['count']} slots filled. Stopping outreach.", "done")
         wake_workflow(need, "filled")
     return {"status": "CONFIRMED", "name": inv["name"], "filled": need["filled"], "count": need["count"]}
+
+
+def _claim_full_notice(need_id: str) -> bool:
+    """Two yeses racing for the last slots can both see the need as full.
+    Only the first to set this marker logs "all filled" and wakes the workflow.
+    (If the token is not armed yet, the arm step sees the full need and wakes itself.)"""
+    try:
+        store.table().update_item(
+            Key={"pk": f"NEED#{need_id}", "sk": "META"},
+            UpdateExpression="SET fullNoticed = :t",
+            ConditionExpression="attribute_not_exists(fullNoticed)",
+            ExpressionAttributeValues={":t": True},
+        )
+        return True
+    except ClientError as e:
+        if e.response["Error"]["Code"] == "ConditionalCheckFailedException":
+            return False
+        raise
 
 
 def _too_late(ddb, pk, need_id, key, now, who, inv) -> dict:

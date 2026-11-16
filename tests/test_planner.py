@@ -57,3 +57,12 @@ def test_reasoning_cut_at_sentence():
     text = "First sentence is here and it is long enough to matter. " * 6
     policy, _ = planner.guard_policy({"reasoning": text}, sit())
     assert policy["reasoning"].endswith(".") and len(policy["reasoning"]) <= 240
+
+
+def test_guard_turns_flag_off_when_fresh_covers_target():
+    # The video's wave 2: fresh pool covers 4 slots x 1.8, yet the model asked to include recently asked donors.
+    s = sit(slots=4, p=pool(40))  # fresh expected 20 >= 7.2
+    policy, notes = planner.guard_policy({"safety_factor": 1.8, "allow_recently_asked": True, "priority": "balanced",
+                                          "wait_minutes": 60, "reasoning": "x"}, s)
+    assert policy["allow_recently_asked"] is False
+    assert any("already cover" in n for n in notes)

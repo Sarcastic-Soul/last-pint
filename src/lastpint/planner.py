@@ -69,9 +69,15 @@ def guard_policy(policy: dict, situation: dict) -> tuple[dict, list[str]]:
 
     allow = policy.get("allow_recently_asked")
     out["allow_recently_asked"] = allow if isinstance(allow, bool) else False
-    if not out["allow_recently_asked"] and situation["pool"]["fresh_expected_yes"] < situation["slots_left"] * f:
+    fresh_covers = situation["pool"]["fresh_expected_yes"] >= situation["slots_left"] * f
+    if not out["allow_recently_asked"] and not fresh_covers:
         out["allow_recently_asked"] = True
         notes.append("fresh donors cannot reach the target, so recently asked donors are included")
+    elif out["allow_recently_asked"] and fresh_covers:
+        # select_donors takes fresh donors first, so the flag would change nothing here.
+        # Turn it off so the board does not claim recently asked donors were included.
+        out["allow_recently_asked"] = False
+        notes.append("fresh donors already cover the target, so recently asked donors stay protected")
 
     pr = policy.get("priority")
     out["priority"] = pr if pr in PRIORITIES else "balanced"
