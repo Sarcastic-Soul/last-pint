@@ -2,8 +2,11 @@
 # Build and deploy with SAM. Secrets and inboxes come from .env (never committed).
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# A STACK_NAME given on the command line wins over the one in .env, so a test stack
+# (STACK_NAME=last-pint-test ...) can never fall through to the live one.
+cli_stack=${STACK_NAME:-}
 [ -f .env ] && set -a && . ./.env && set +a
-STACK_NAME=${STACK_NAME:-last-pint}
+STACK_NAME=${cli_stack:-${STACK_NAME:-last-pint}}
 sam build --cached
 # SAM rejects empty overrides, so pass only the parameters that are set.
 params=()
