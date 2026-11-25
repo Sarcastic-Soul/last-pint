@@ -6,6 +6,9 @@
   arm     store the wave's task token on the need, so the last "yes" can wake the workflow
   check   after a wave: filled, try another wave, or stop
   finish  mark the need FILLED or SHORT and close any open invites
+  fail    a step broke: mark the need FAILED (not SHORT) and close any open invites.
+          The state machine then ends in a Fail state, so the execution counts as
+          failed and the ExecutionsFailed alarm fires.
 """
 
 from __future__ import annotations
@@ -18,7 +21,7 @@ import boto3
 from boto3.dynamodb.conditions import Key
 from botocore.exceptions import ClientError
 
-from lastpint import bedrock, clock, config, limits, mailer, planner, pool, store
+from lastpint import bedrock, clock, config, limits, mailer, metrics, planner, pool, store
 from lastpint import ai
 from lastpint.respond import wake_workflow
 
@@ -33,7 +36,8 @@ def handler(event, _context):
     action = event["action"]
     need_id = event["needId"]
     log.info("action=%s need=%s", action, need_id)
-    return {"plan": plan, "send": send, "arm": arm, "check": check, "finish": finish}[action](need_id, event)
+    return {"plan": plan, "send": send, "arm": arm, "check": check, "finish": finish,
+            "fail": fail}[action](need_id, event)
 
 
 def _wave_results(part: dict) -> list[dict]:
@@ -125,7 +129,7 @@ def send(need_id: str, event) -> dict:
         KeyConditionExpression=Key("pk").eq(f"NEED#{need_id}") & Key("sk").begins_with("INV#"),
         ConsistentRead=True,
     )["Items"]
-    emailed = 0
+    emailed, failed = 0, []
     for inv in (store.to_plain(i) for i in items):
         if inv["wave"] != wave_no or inv["channel"] != "pending":
             continue
@@ -138,6 +142,8 @@ def send(need_id: str, event) -> dict:
                 channel, emailed = "email", emailed + 1
             except ClientError as e:
                 log.warning("SES send failed for %s: %s", inv["donorId"], e)
+                metrics.count("EmailSendFailed")
+                failed.append(inv["name"])
         store.table().update_item(
             Key={"pk": f"NEED#{need_id}", "sk": f"INV#{inv['key']}"},
             UpdateExpression="SET channel = :c",
@@ -145,6 +151,9 @@ def send(need_id: str, event) -> dict:
         )
     if emailed:
         store.add_event(need_id, f"Emailed {emailed} real inbox{'es' if emailed > 1 else ''}; the rest went to the outbox.", "info")
+    if failed:
+        store.add_event(need_id, f"Email could not be sent to {', '.join(failed)}. "
+                                 f"{'Their invites are' if len(failed) > 1 else 'The invite is'} in the outbox instead.", "guard")
     if config.SIMULATE and config.SIMULATOR_FN:
         global _lambda
         if _lambda is None:
@@ -212,6 +221,57 @@ def finish(need_id: str, event) -> dict:
         return {"needId": need_id, "status": need["status"]}
 
     part = store.load_partition(need_id)
+    closed = _close_open_invites(need_id, part)
+    asked = len(part["invites"])
+    waves = len(part["waves"])
+    if event.get("error"):
+        # Only executions started on the old state machine definition still route errors here.
+        store.add_event(need_id, "The workflow hit an error and stopped safely.", "guard")
+    if status == "FILLED":
+        store.add_event(need_id, f"Filled {need['count']}/{need['count']} after asking {asked} people in "
+                                 f"{waves} wave{'s' if waves != 1 else ''}. {closed} open invites closed: "
+                                 f"those people get a 'no longer needed' note.", "done")
+    else:
+        store.add_event(need_id, f"Stopped at {need['filled']}/{need['count']} after {waves} waves. "
+                                 f"The coordinator should widen the search (nearby banks, other blood types).", "short")
+    return {"needId": need_id, "status": status}
+
+
+def fail(need_id: str, event) -> dict:
+    """A step failed after its retries. Say so on the board instead of reporting a shortage.
+
+    The board is public, so it gets the step name and the error type only. The
+    full cause goes to the log for the operator.
+    """
+    step = str(event.get("failedState") or "unknown step")[:40]
+    error = str(event.get("error") or "unknown error")[:80]
+    log.error("need=%s failed in %s: %s: %s", need_id, step, error, str(event.get("cause") or "")[:1000])
+    need = store.get_need(need_id)
+    if not need:
+        return {"needId": need_id, "status": "MISSING"}
+    try:
+        store.table().update_item(
+            Key={"pk": f"NEED#{need_id}", "sk": "META"},
+            UpdateExpression="SET #s = :failed, finishedAt = :t, failedStep = :step, failedError = :err REMOVE waveToken",
+            ConditionExpression="#s = :open",
+            ExpressionAttributeNames={"#s": "status"},
+            ExpressionAttributeValues={":failed": "FAILED", ":t": int(time.time()), ":step": step, ":err": error,
+                                       ":open": "OPEN"},
+        )
+    except ClientError as e:
+        if e.response["Error"]["Code"] != "ConditionalCheckFailedException":
+            raise
+        # Already FILLED or closed by another path. Keep that outcome; the alarm still fires.
+        return {"needId": need_id, "status": need["status"]}
+    closed = _close_open_invites(need_id, store.load_partition(need_id))
+    store.add_event(need_id, f"Stopped by a system fault in {step} ({error}) at {need['filled']}/{need['count']} booked. "
+                             f"This is not a donor shortage. An alarm was raised for the operator and "
+                             f"{closed} open invite{'s were' if closed != 1 else ' was'} closed.", "fail")
+    return {"needId": need_id, "status": "FAILED", "failedStep": step}
+
+
+def _close_open_invites(need_id: str, part: dict) -> int:
+    """Close every invite still waiting for an answer. Returns how many were closed."""
     closed = 0
     for inv in part["invites"]:
         if inv["status"] != "SENT":
@@ -228,15 +288,4 @@ def finish(need_id: str, event) -> dict:
         except ClientError as e:
             if e.response["Error"]["Code"] != "ConditionalCheckFailedException":
                 raise
-    asked = len(part["invites"])
-    waves = len(part["waves"])
-    if event.get("error"):
-        store.add_event(need_id, "The workflow hit an error and stopped safely.", "guard")
-    if status == "FILLED":
-        store.add_event(need_id, f"Filled {need['count']}/{need['count']} after asking {asked} people in "
-                                 f"{waves} wave{'s' if waves != 1 else ''}. {closed} open invites closed: "
-                                 f"those people get a 'no longer needed' note.", "done")
-    else:
-        store.add_event(need_id, f"Stopped at {need['filled']}/{need['count']} after {waves} waves. "
-                                 f"The coordinator should widen the search (nearby banks, other blood types).", "short")
-    return {"needId": need_id, "status": status}
+    return closed

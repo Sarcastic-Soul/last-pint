@@ -44,6 +44,7 @@ h1{font:400 34px/1.15 Newsreader,serif;letter-spacing:-.02em;margin:8px 0 10px}
 .p-open{background:var(--amber-soft);color:var(--amber)}
 .p-filled{background:var(--green-soft);color:var(--green)}
 .p-short{background:var(--red-soft);color:var(--red)}
+.p-failed{background:var(--red);color:#fff}
 .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
 .p-open .dot{animation:pulse 1.6s ease-out infinite}
 @keyframes pulse{50%{opacity:.25}}
@@ -63,7 +64,7 @@ h2 small{font:400 12px "Geist Mono",monospace;color:var(--muted)}
 .log li{display:grid;grid-template-columns:52px 18px 1fr;gap:8px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
 .log time{color:var(--muted);font:12px/1.9 "Geist Mono",monospace}
 .log i{font-size:15px;line-height:1.6;color:var(--muted)}
-.k-yes i,.k-done i{color:var(--green)}.k-late i{color:var(--amber)}.k-wave i,.k-short i{color:var(--red)}.k-guard i{color:var(--amber)}
+.k-yes i,.k-done i{color:var(--green)}.k-late i{color:var(--amber)}.k-wave i,.k-short i{color:var(--red)}.k-guard i{color:var(--amber)}.k-fail i,.k-fail span{color:var(--red)}
 .k-done{font-weight:600}
 .outbox{margin-top:40px}
 table{width:100%;border-collapse:collapse;font-size:14px}
@@ -162,7 +163,7 @@ details pre{white-space:pre-wrap;font:13px/1.5 "Geist Mono",monospace;background
 const id = location.pathname.split("/").pop();
 const $ = (s) => document.getElementById(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const icon = {yes:"check-circle",no:"x-circle",late:"clock-countdown",wave:"paper-plane-tilt",done:"seal-check",short:"warning-circle",guard:"shield-check",info:"dot-outline"};
+const icon = {yes:"check-circle",no:"x-circle",late:"clock-countdown",wave:"paper-plane-tilt",done:"seal-check",short:"warning-circle",guard:"shield-check",fail:"warning-octagon",info:"dot-outline"};
 const priority = {fast_reply:"fast repliers first",reliable_show:"most reliable first",balanced:"balanced"};
 let seen = new Set(), firstLoad = true, timer = null, delay = 2000;
 
@@ -177,14 +178,15 @@ function render(d){
   $("org").textContent = `${n.kind === "blood" ? "City Blood Bank" : (n.location || "Volunteer need")} · need ${n.id}`;
   $("title").textContent = `${n.label}, by ${n.when}`;
   $("quote").textContent = `“${n.text}”`;
-  $("meta").innerHTML = [n.location ? `<span>${esc(n.location)}</span>` : "", `<span>${n.hoursLeft <= 0 ? "deadline passed" : n.status !== "OPEN" ? "finished with " + n.hoursLeft + " h to spare" : n.hoursLeft + " h left"}</span>`, `<span>wave ${n.waveNo} of ${n.maxWaves}</span>`].join("");
+  $("meta").innerHTML = [n.location ? `<span>${esc(n.location)}</span>` : "", `<span>${n.status === "FAILED" ? "stopped by a system fault" + (n.failedStep ? " in " + esc(n.failedStep) : "") : n.hoursLeft <= 0 ? "deadline passed" : n.status !== "OPEN" ? "finished with " + n.hoursLeft + " h to spare" : n.hoursLeft + " h left"}</span>`, `<span>wave ${n.waveNo} of ${n.maxWaves}</span>`].join("");
   $("clock").textContent = `Demo clock ${n.demoNow} · 1 s = ${Math.round(n.scale/60)} min`;
   $("num").innerHTML = `${n.filled}<span>/${n.count}</span>`;
   const p = $("pints"); p.style.setProperty("--n", n.count <= 12 ? n.count : Math.ceil(n.count / 2));
   if (p.children.length !== n.count) p.innerHTML = Array.from({length:n.count}, () => '<div class="pint"></div>').join("");
   [...p.children].forEach((el,i) => el.classList.toggle("f", i < n.filled));
 
-  const st = n.status === "OPEN" ? ["p-open","Working"] : n.status === "FILLED" ? ["p-filled","Filled"] : ["p-short","Stopped short"];
+  const st = n.status === "OPEN" ? ["p-open","Working"] : n.status === "FILLED" ? ["p-filled","Filled"]
+    : n.status === "FAILED" ? ["p-failed","Failed: system fault"] : ["p-short","Stopped short"];
   $("status").innerHTML = `<span class="pill ${st[0]}"><span class="dot"></span>${st[1]}</span><span class="cap">read by ${esc(n.model)} · ${n.aiCalls} model calls</span>`;
 
   const yesByWave = {};

@@ -26,7 +26,9 @@ Parameters:
   AlertEmail:
     Type: String
     Default: ""
-    Description: Where the monthly $5 budget alert goes. Empty = no budget created.
+    Description: >
+      Where the monthly $5 budget alert and the failure alarms are emailed (confirm the SNS
+      subscription email once). Empty = no budget and no email; the alarms still exist.
   DemoScale:
     Type: Number
     Default: 180
@@ -48,6 +50,7 @@ Globals:
     Environment:
       Variables:
         TABLE_NAME: !Ref Table
+        STACK_NAME: !Ref AWS::StackName
         MODEL_ID: mistral.ministral-3-14b-instruct
         FALLBACK_MODEL_ID: us.amazon.nova-2-lite-v1:0
         STATE_MACHINE_ARN: !Sub arn:aws:states:${AWS::Region}:${AWS::AccountId}:stateMachine:${AWS::StackName}-flow
@@ -179,8 +182,14 @@ Resources:
       LoggingConfig:
         LogGroup: !Ref SimulatorLogs
       EventInvokeConfig:
+        # No retry: a replay would restart the reply clock. A failed run goes to the
+        # dead-letter queue instead of vanishing, and the queue depth raises an alarm.
         MaximumRetryAttempts: 0
         MaximumEventAgeInSeconds: 300
+        DestinationConfig:
+          OnFailure:
+            Type: SQS
+            Destination: !GetAtt SimulatorDlq.Arn
       Policies:
         - DynamoDBCrudPolicy: { TableName: !Ref Table }
         - Statement:
@@ -226,10 +235,13 @@ Resources:
                 IntervalSeconds: 2
                 MaxAttempts: 4
                 BackoffRate: 2
+            # A step that still fails after its retries is a system fault, not a shortage:
+            # RecordFailure marks the need FAILED, then the Fail state makes the execution
+            # FAILED so the ExecutionsFailed alarm sees it.
             Catch: &bail
               - ErrorEquals: [States.ALL]
-                Next: Finish
-                Output: "{% {'needId': $states.input.needId, 'error': true} %}"
+                Next: RecordFailure
+                Output: &failure "{% {'needId': $states.input.needId, 'failedState': $states.context.State.Name, 'error': $states.errorOutput.Error, 'cause': $states.errorOutput.Cause} %}"
             Next: AnyoneToAsk
           AnyoneToAsk:
             Type: Choice
@@ -261,8 +273,8 @@ Resources:
                 Next: CheckProgress
                 Output: "{% {'needId': $states.input.needId} %}"
               - ErrorEquals: [States.ALL]
-                Next: Finish
-                Output: "{% {'needId': $states.input.needId, 'error': true} %}"
+                Next: RecordFailure
+                Output: *failure
             Next: CheckProgress
           CheckProgress:
             Type: Task
@@ -289,6 +301,196 @@ Resources:
             Output: "{% $states.result.Payload %}"
             Retry: *retry
             End: true
+          RecordFailure:
+            Type: Task
+            Resource: arn:aws:states:::lambda:invoke
+            Arguments:
+              FunctionName: ${Fn}
+              Payload: "{% {'action': 'fail', 'needId': $states.input.needId, 'failedState': $states.input.failedState, 'error': $states.input.error, 'cause': $states.input.cause} %}"
+            Output: "{% $states.input %}"
+            Retry: *retry
+            Next: Failed
+          Failed:
+            Type: Fail
+            Error: WaveFailed
+            Cause: A step failed after its retries. The need was marked FAILED and its open invites were closed.
+
+  # ---------- failure alarms ----------
+  # Every alarm emails the AlertTopic when it fires and again when it clears.
+  # What each one means and what to check first: docs/ALARMS.md.
+  AlertTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: !Sub ${AWS::StackName}-alerts
+      # Not KMS-encrypted on purpose: CloudWatch alarms cannot publish to a topic that uses
+      # the AWS managed SNS key, and a customer managed key costs $1/month. Alerts carry
+      # alarm names and counts only, no donor data.
+
+  AlertSubscription:
+    Type: AWS::SNS::Subscription
+    Condition: HasAlertEmail
+    Properties:
+      TopicArn: !Ref AlertTopic
+      Protocol: email
+      Endpoint: !Ref AlertEmail
+
+  SimulatorDlq:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub ${AWS::StackName}-simulator-dlq
+      SqsManagedSseEnabled: true
+      MessageRetentionPeriod: 345600  # 4 days, longer than the 3-day need TTL
+
+  WorkflowFailedAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub ${AWS::StackName}-workflow-failed
+      AlarmDescription: >
+        A need's workflow failed or timed out. The board shows the need as FAILED (system fault),
+        not as a shortage. Open the failed execution in Step Functions; see docs/ALARMS.md.
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      Threshold: 1
+      EvaluationPeriods: 1
+      DatapointsToAlarm: 1
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref AlertTopic]
+      OKActions: [!Ref AlertTopic]
+      Metrics:
+        - Id: total
+          Label: Failed or timed-out executions
+          Expression: FILL(failed, 0) + FILL(timedout, 0)
+          ReturnData: true
+        - Id: failed
+          ReturnData: false
+          MetricStat:
+            Metric: { Namespace: AWS/States, MetricName: ExecutionsFailed, Dimensions: [{ Name: StateMachineArn, Value: !Ref Flow }] }
+            Period: 60
+            Stat: Sum
+        - Id: timedout
+          ReturnData: false
+          MetricStat:
+            Metric: { Namespace: AWS/States, MetricName: ExecutionsTimedOut, Dimensions: [{ Name: StateMachineArn, Value: !Ref Flow }] }
+            Period: 60
+            Stat: Sum
+
+  LambdaErrorsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub ${AWS::StackName}-lambda-errors
+      AlarmDescription: >
+        One of the three functions (api, workflow, simulator) crashed, timed out or was throttled.
+        Check the function's log group; see docs/ALARMS.md.
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      Threshold: 1
+      EvaluationPeriods: 1
+      DatapointsToAlarm: 1
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref AlertTopic]
+      OKActions: [!Ref AlertTopic]
+      Metrics:
+        - Id: total
+          Label: Errors and throttles, all functions
+          Expression: FILL(ea, 0) + FILL(ew, 0) + FILL(es, 0) + FILL(ta, 0) + FILL(tw, 0) + FILL(ts, 0)
+          ReturnData: true
+        - Id: ea
+          ReturnData: false
+          MetricStat: { Metric: { Namespace: AWS/Lambda, MetricName: Errors, Dimensions: [{ Name: FunctionName, Value: !Ref ApiFunction }] }, Period: 60, Stat: Sum }
+        - Id: ew
+          ReturnData: false
+          MetricStat: { Metric: { Namespace: AWS/Lambda, MetricName: Errors, Dimensions: [{ Name: FunctionName, Value: !Ref WorkflowFunction }] }, Period: 60, Stat: Sum }
+        - Id: es
+          ReturnData: false
+          MetricStat: { Metric: { Namespace: AWS/Lambda, MetricName: Errors, Dimensions: [{ Name: FunctionName, Value: !Ref SimulatorFunction }] }, Period: 60, Stat: Sum }
+        - Id: ta
+          ReturnData: false
+          MetricStat: { Metric: { Namespace: AWS/Lambda, MetricName: Throttles, Dimensions: [{ Name: FunctionName, Value: !Ref ApiFunction }] }, Period: 60, Stat: Sum }
+        - Id: tw
+          ReturnData: false
+          MetricStat: { Metric: { Namespace: AWS/Lambda, MetricName: Throttles, Dimensions: [{ Name: FunctionName, Value: !Ref WorkflowFunction }] }, Period: 60, Stat: Sum }
+        - Id: ts
+          ReturnData: false
+          MetricStat: { Metric: { Namespace: AWS/Lambda, MetricName: Throttles, Dimensions: [{ Name: FunctionName, Value: !Ref SimulatorFunction }] }, Period: 60, Stat: Sum }
+
+  ApiServerErrorsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub ${AWS::StackName}-api-5xx
+      AlarmDescription: >
+        The HTTP API returned a 5xx: an unhandled error, the AI being unavailable when a need is
+        created, or the workflow failing to start. See docs/ALARMS.md.
+      Namespace: AWS/ApiGateway
+      MetricName: 5xx
+      Dimensions: [{ Name: ApiId, Value: !Ref HttpApi }]
+      Statistic: Sum
+      Period: 60
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      Threshold: 1
+      EvaluationPeriods: 1
+      DatapointsToAlarm: 1
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref AlertTopic]
+      OKActions: [!Ref AlertTopic]
+
+  SimulatorDlqAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub ${AWS::StackName}-simulator-dlq
+      AlarmDescription: >
+        A simulator run failed, so simulated donors in that wave never answered. The failed event
+        is in the simulator dead-letter queue. Stays in alarm until the queue is emptied.
+        See docs/ALARMS.md.
+      Namespace: AWS/SQS
+      MetricName: ApproximateNumberOfMessagesVisible
+      Dimensions: [{ Name: QueueName, Value: !GetAtt SimulatorDlq.QueueName }]
+      Statistic: Maximum
+      Period: 60
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      Threshold: 1
+      EvaluationPeriods: 1
+      DatapointsToAlarm: 1
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref AlertTopic]
+      OKActions: [!Ref AlertTopic]
+
+  AiUnavailableAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub ${AWS::StackName}-ai-unavailable
+      AlarmDescription: >
+        Both Bedrock models failed, or the daily AI budget is used up. Waves fall back to fixed
+        rules and new needs cannot be read. See docs/ALARMS.md.
+      Namespace: LastPint
+      MetricName: AiUnavailable
+      Dimensions: [{ Name: Stack, Value: !Ref AWS::StackName }]
+      Statistic: Sum
+      Period: 60
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      Threshold: 1
+      EvaluationPeriods: 1
+      DatapointsToAlarm: 1
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref AlertTopic]
+      OKActions: [!Ref AlertTopic]
+
+  EmailFailedAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub ${AWS::StackName}-email-failed
+      AlarmDescription: >
+        SES refused at least one invite email, so a real donor was not emailed (the invite is in
+        the outbox). See docs/ALARMS.md.
+      Namespace: LastPint
+      MetricName: EmailSendFailed
+      Dimensions: [{ Name: Stack, Value: !Ref AWS::StackName }]
+      Statistic: Sum
+      Period: 60
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      Threshold: 1
+      EvaluationPeriods: 1
+      DatapointsToAlarm: 1
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref AlertTopic]
+      OKActions: [!Ref AlertTopic]
 
   # ---------- spending alarm ----------
   MonthlyBudget:
@@ -313,3 +515,7 @@ Outputs:
     Value: !Ref Flow
   TableName:
     Value: !Ref Table
+  AlertTopicArn:
+    Value: !Ref AlertTopic
+  SimulatorDlqUrl:
+    Value: !Ref SimulatorDlq

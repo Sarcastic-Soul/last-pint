@@ -11,7 +11,7 @@ import logging
 import boto3
 from botocore.config import Config
 
-from . import ai, config, limits, store
+from . import ai, config, limits, metrics, store
 
 log = logging.getLogger()
 _client = None
@@ -42,6 +42,7 @@ def call(fn, *args) -> tuple[dict, dict]:
         if not model_id:
             continue
         if not limits.daily(store.table(), "ai"):
+            metrics.count("AiUnavailable")
             raise AiUnavailable("daily AI budget used up")
         try:
             result, usage = fn(client(), model_id, *args)
@@ -49,5 +50,7 @@ def call(fn, *args) -> tuple[dict, dict]:
             return result, usage
         except Exception as e:  # noqa: BLE001 - any model failure moves to the next model
             log.warning("model %s failed: %s", model_id, e)
+            metrics.count("ModelCallFailed")
             last = e
+    metrics.count("AiUnavailable")
     raise AiUnavailable(str(last))

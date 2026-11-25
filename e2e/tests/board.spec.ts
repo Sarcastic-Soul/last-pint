@@ -92,6 +92,21 @@ test.describe("live board", () => {
     await expect(b.statusPill).toHaveText("Stopped short");
   });
 
+  test("failed need says system fault, not shortage", async ({ page }) => {
+    await serve(page, board({
+      need: { status: "FAILED", filled: 2, waveNo: 1, failedStep: "SendInvites" },
+      events: [{ text: "Stopped by a system fault in SendInvites (AccessDeniedException) at 2/6 booked. This is not a donor shortage.", kind: "fail", at: Date.now() }],
+    }));
+    const b = new BoardPage(page);
+    await b.goto(ID);
+    await b.expectLoaded();
+    await expect(b.statusPill).toHaveText("Failed: system fault");
+    await expect(b.statusPill).toHaveClass(/p-failed/);
+    await expect(page.locator("#meta")).toContainText("stopped by a system fault in SendInvites");
+    await expect(b.log.locator("li.k-fail")).toContainText("not a donor shortage");
+    await expect(b.log.locator("li.k-fail i")).toHaveClass(/ph-warning-octagon/);
+  });
+
   test("unknown need swaps skeletons for a message", async ({ page }) => {
     await page.route(API, (r) => r.fulfill({ status: 404, json: { error: "not_found" } }));
     const b = new BoardPage(page);

@@ -19,6 +19,12 @@ Measured on a real run (12 O- donors, 49 people asked over 3 waves):
 So the daily caps below put the worst day at roughly 25 needs x $0.002 = $0.05,
 plus a few cents of polling traffic.
 
+Fixed monthly cost of the failure alarms (docs/ALARMS.md): 6 alarms that read
+12 metrics at $0.10 per metric, about **$1.20 per month**. The custom metrics
+(`LastPint` namespace) are billed only for hours in which a failure is
+recorded, so a healthy month adds close to nothing. SNS email and the SQS
+dead-letter queue stay in the free tier at this volume.
+
 ## The layers
 
 | # | Layer | Limit | What happens past it |
@@ -42,6 +48,7 @@ plus a few cents of polling traffic.
 | 17 | IAM | Bedrock access only to the two chosen model ARNs | Even a code bug cannot call a pricier model |
 | 18 | Data lifetime | needs, invites and counters expire after 3 days (TTL); logs kept 7 days | Storage cannot grow without bound |
 | 19 | AWS Budget | $5 per month, email at 50% actual and 100% forecast | A human finds out early |
+| 19b | Failure alarms | 6 CloudWatch alarms on one SNS topic (docs/ALARMS.md) | A person is emailed within minutes of a failed workflow, crash, 5xx, dead-lettered simulator run, AI outage or refused email |
 | 20 | Optional `CREATE_KEY` | `x-create-key` header required to create needs | 403 |
 
 ## Why the counters are safe under load

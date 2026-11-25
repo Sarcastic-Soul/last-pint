@@ -14,6 +14,7 @@ def _int(name: str, default: int) -> int:
 
 
 TABLE = os.environ.get("TABLE_NAME", "last-pint")
+STACK = os.environ.get("STACK_NAME", "last-pint")
 REGION = os.environ.get("AWS_REGION", "us-east-1")
 STATE_MACHINE_ARN = os.environ.get("STATE_MACHINE_ARN", "")
 SIMULATOR_FN = os.environ.get("SIMULATOR_FN", "")

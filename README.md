@@ -40,6 +40,12 @@ donor clicks yes ── api Lambda ── DynamoDB transaction:
   waiting out the wave.
 - **Cost is capped at every layer.** See `docs/COST_AND_LIMITS.md`. One need
   costs about $0.002.
+- **Failures are loud.** A step that fails after its retries marks the need
+  FAILED (not "short"), closes its open invites and ends the execution FAILED.
+  Six CloudWatch alarms email `ALERT_EMAIL` on failed workflows, Lambda errors,
+  API 5xx, a dead-lettered simulator run, Bedrock outages and refused emails.
+  `scripts/drill.sh` breaks one permission on purpose to prove it. See
+  `docs/ALARMS.md`.
 
 ## What is real and what is simulated
 
@@ -60,12 +66,16 @@ Needs AWS CLI, SAM CLI, and Bedrock model access in `us-east-1` for
 ```bash
 cp .env.example .env     # fill in SES sender, hero inboxes, alert email (all optional)
 ./scripts/deploy.sh      # prints the app URL
+STACK_NAME=last-pint-test ./scripts/deploy.sh   # a second stack; this name wins over .env
 ```
+
+With `ALERT_EMAIL` set, SNS sends a confirmation email on the first deploy.
+Click it, or the alarms will change state without emailing anyone.
 
 ## Test
 
 ```bash
-uv venv && uv pip install boto3 pytest "botocore[crt]"
+uv venv && uv pip install boto3 pytest pyyaml "botocore[crt]"
 .venv/bin/python -m pytest -q                        # unit tests
 TABLE_NAME=<table> .venv/bin/python scripts/race_test.py 5 50   # live overbooking test
 ```

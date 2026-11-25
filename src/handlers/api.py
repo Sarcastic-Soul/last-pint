@@ -210,15 +210,16 @@ def create_need(event) -> dict:
         _sfn_client().start_execution(stateMachineArn=config.STATE_MACHINE_ARN, name=need_id,
                                       input=json.dumps({"needId": need_id}))
     except Exception:  # noqa: BLE001
-        # Without a workflow the board would say "planning wave 1" forever. Close the need instead.
+        # Without a workflow the board would say "planning wave 1" forever. Mark the need FAILED
+        # (a system fault, not a shortage). The 503 below counts toward the API 5xx alarm.
         log.exception("start_execution failed for %s", need_id)
         store.table().update_item(
             Key={"pk": f"NEED#{need_id}", "sk": "META"},
-            UpdateExpression="SET #s = :short, finishedAt = :t",
+            UpdateExpression="SET #s = :failed, finishedAt = :t, failedStep = :step",
             ExpressionAttributeNames={"#s": "status"},
-            ExpressionAttributeValues={":short": "SHORT", ":t": int(time.time())},
+            ExpressionAttributeValues={":failed": "FAILED", ":t": int(time.time()), ":step": "StartExecution"},
         )
-        store.add_event(need_id, "The workflow could not start, so no one was asked.", "guard")
+        store.add_event(need_id, "The workflow could not start, so no one was asked.", "fail")
         return _json(503, {"error": "unavailable", "message": "Could not start the workflow. Try again in a minute."})
     return _json(201, {"id": need_id, "url": f"/n/{need_id}", "need": fields})
 
@@ -248,7 +249,8 @@ def board(need_id: str, event) -> dict:
     waves = [{k: w.get(k) for k in ("wave", "policy", "notes", "source", "expectedYes", "waitSeconds", "slotsLeft",
                                     "startedAt")} | {"invited": len(w.get("invited", []))} for w in part["waves"]]
     meta = {k: need.get(k) for k in ("id", "kind", "bloodType", "component", "skills", "count", "filled", "status",
-                                     "deadlineLocal", "location", "text", "waveNo", "model", "aiCalls", "scale", "finishedAt")}
+                                     "deadlineLocal", "location", "text", "waveNo", "model", "aiCalls", "scale", "finishedAt",
+                                     "failedStep")}
     meta["label"] = mailer.need_label(need)
     meta["when"] = mailer.when_text(need)
     meta["demoNow"] = clock.demo_datetime(need).strftime("%a %d %b, %H:%M")
