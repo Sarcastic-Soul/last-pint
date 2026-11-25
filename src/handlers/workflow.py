@@ -152,7 +152,8 @@ def send(need_id: str, event) -> dict:
     if emailed:
         store.add_event(need_id, f"Emailed {emailed} real inbox{'es' if emailed > 1 else ''}; the rest went to the outbox.", "info")
     if failed:
-        store.add_event(need_id, f"Email could not be sent to {', '.join(failed)}. "
+        who = ", ".join(failed)
+        store.add_event(need_id, f"Email could not be sent to {who}{'' if who.endswith('.') else '.'} "
                                  f"{'Their invites are' if len(failed) > 1 else 'The invite is'} in the outbox instead.", "guard")
     if config.SIMULATE and config.SIMULATOR_FN:
         global _lambda

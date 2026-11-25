@@ -164,9 +164,10 @@ def test_finish_still_reports_short_for_a_real_shortage(board):
 
 # ---------- SES refusals are visible ----------
 
-def test_refused_email_is_counted_and_shown(monkeypatch, capsys):
+@pytest.mark.parametrize("name", ["Asha Rao", "Asha R."])
+def test_refused_email_is_counted_and_shown(monkeypatch, capsys, name):
     need = {"id": "abc123", "kind": "blood", "count": 3, "bloodType": "O-", "deadlineLocal": "2026-11-28T10:00"}
-    inv = {"key": "k1", "donorId": "h1", "name": "Asha Rao", "wave": 1, "channel": "pending", "hero": True}
+    inv = {"key": "k1", "donorId": "h1", "name": name, "wave": 1, "channel": "pending", "hero": True}
     channels, events = [], []
 
     class T:
@@ -191,7 +192,7 @@ def test_refused_email_is_counted_and_shown(monkeypatch, capsys):
     workflow.send("abc123", {"wave": 1, "waitSeconds": 30})
     assert channels == ["outbox"]
     assert emitted(capsys) == ["EmailSendFailed"]
-    assert events == [("guard", "Email could not be sent to Asha Rao. The invite is in the outbox instead.")]
+    assert events == [("guard", f"Email could not be sent to {name.rstrip('.')}. The invite is in the outbox instead.")]
 
 
 # ---------- the stack wires it all to alarms ----------
