@@ -15,7 +15,9 @@
 #              (the sentence cannot be read), so use this one to test the AI alarm only.
 #
 # Uses STACK_NAME (default last-pint) and your current AWS profile.
-# IAM changes take a few seconds to apply. Run this on a test stack, not a live demo.
+# Run this on a test stack, not a live demo. IAM changes are eventually consistent:
+# a new Deny applies within seconds, but after `stop` the Deny was seen still applying
+# 6+ minutes later. Wait at least 10 minutes after `stop` (or redeploy) before the next run.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 # A STACK_NAME given on the command line wins over the one in .env, so a test stack
@@ -58,7 +60,8 @@ case "$cmd" in
           || echo "no drill $policy on $role"
       fi
     done
-    if [ "$cmd" = start ]; then echo "Wait about 10 s for IAM to apply, then create a need."; fi
+    if [ "$cmd" = start ]; then echo "Wait about 15 s for IAM to apply, then create a need."
+    else echo "IAM can keep applying the old Deny for several minutes. Wait 10 min before the next run."; fi
     ;;
   status)
     for fn in api workflow simulator; do

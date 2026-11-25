@@ -73,6 +73,11 @@ STACK_NAME=last-pint-test ./scripts/drill.sh status
 A command-line `STACK_NAME` wins over the one in `.env`, so a drill on a test
 stack cannot reach the live one.
 
+IAM is eventually consistent. A new Deny applies within seconds, but after
+`stop` it was seen still applying more than 6 minutes later (wave 1 worked, wave
+2 was denied). Wait at least 10 minutes after `stop` before the next drill, or
+run one fault per deploy.
+
 ## Known gaps
 
 - If `RecordFailure` itself fails (for example DynamoDB is down), the need
