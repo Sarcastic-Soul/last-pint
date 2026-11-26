@@ -1,0 +1,7 @@
+{
+    "retries": 0,
+    "dest": {
+        "OnSuccess": {},
+        "OnFailure": {}
+    }
+}

@@ -1,0 +1,32 @@
+# Before / after evidence: Last Pint F01 ("failures are silent")
+
+Test stack `last-pint-test` (us-east-1), created 2026-11-25 so the live `last-pint`
+stack (still being judged in another hackathon until Nov 27) was never touched.
+Faults were staged with `scripts/drill.sh` and each run was recorded with `scripts/run_need.sh` (an explicit IAM Deny on one function
+role). Each folder has `board.json`, `board.png`, `execution.json`, `history.json`
+and, after the fix, the alarm state and SNS action history.
+
+- Before = commit f49eb29 (app code identical to c4b542c, plus the drill script).
+- After = commit 1bd5c7b (the fix), redeployed at 1d7c583 (text fix only).
+
+## Results
+
+| Drill | Before | After |
+|---|---|---|
+| `send`: workflow cannot invoke the simulator | Execution **SUCCEEDED**. Board: "Stopped short ... The coordinator should widen the search". No alarm, no topic existed. 14 invites closed as if the need just ran out of donors. | Execution **FAILED** (`WaveFailed`). Board: red "Failed: system fault", "Stopped by a system fault in SendInvites (ClientError) ... This is not a donor shortage". `lambda-errors` alarm fired 38 s after the failure, `workflow-failed` 71 s after, both published to SNS. |
+| `simulator`: simulator cannot query the table | Simulator crashed in every wave (retries 0, no destination). Nobody was told. The planner read the silence as "Past waves had 0% yield" and started asking donors who were asked recently. Need ended SHORT, execution SUCCEEDED. | Same crash, but `lambda-errors` (22:17) and `simulator-dlq` (22:17) fired and published to SNS. 3 failed events (one per wave) sat in the DLQ with need id, wave and the exact AccessDenied error, ready to replay. The board still shows SHORT: this is the simulator (demo infrastructure), not the workflow. |
+| `ses`: workflow cannot send email | Not re-run on the old code. In the old code a refused email only wrote a log line (`workflow.py` `send`, `log.warning`) and quietly went to the outbox. | Board event "Email could not be sent to Asha R. The invite is in the outbox instead." `EmailSendFailed` EMF metric = 1, `email-failed` alarm fired at 22:34:41 and published to SNS. Need still FILLED 6/6 from other donors. |
+| Control: no fault | n/a | Need FILLED 3/3 in 1 wave, execution SUCCEEDED, no alarm changed state: no false alarms. |
+
+The review's SMART goal for F01 was "a forced failure emails the owner within 5 minutes".
+Measured: 38 to 71 seconds from failure to the SNS publish.
+
+## Notes
+
+- `before/simulator-drill-mixed-*`: two early runs where an IAM Deny that had been removed
+  minutes earlier was still applied to wave 2 (IAM is eventually consistent). Kept for
+  honesty; use `simulator-drill-clean` instead. The drill script and docs now warn about it.
+- The SNS email subscription was still "PendingConfirmation" during these runs (it was
+  confirmed on 2026-11-26), so the proof of notification here is the alarm history
+  ("Successfully executed action arn:aws:sns:...:last-pint-test-alerts"), not an inbox screenshot.
+- Each O- run sent 1 real invite email to a hero inbox (MAIL_MODE=ses), except the `ses` drill.

@@ -45,7 +45,9 @@ donor clicks yes ── api Lambda ── DynamoDB transaction:
   Six CloudWatch alarms email `ALERT_EMAIL` on failed workflows, Lambda errors,
   API 5xx, a dead-lettered simulator run, Bedrock outages and refused emails.
   `scripts/drill.sh` breaks one permission on purpose to prove it. See
-  `docs/ALARMS.md`.
+  `docs/ALARMS.md`. This came out of an AWS Well-Architected review; the
+  reports, the before/after drills and both deployments are in
+  `docs/well-architected/`.
 
 ## What is real and what is simulated
 

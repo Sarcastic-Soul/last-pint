@@ -1,0 +1,97 @@
+[
+    {
+        "t": "2026-11-25T21:56:44.662000+05:30",
+        "type": "ExecutionStarted",
+        "state": null
+    },
+    {
+        "t": "2026-11-25T21:56:44.686000+05:30",
+        "type": "TaskStateEntered",
+        "state": "PlanWave"
+    },
+    {
+        "t": "2026-11-25T21:56:44.686000+05:30",
+        "type": "TaskScheduled",
+        "state": null
+    },
+    {
+        "t": "2026-11-25T21:56:44.806000+05:30",
+        "type": "TaskStarted",
+        "state": null
+    },
+    {
+        "t": "2026-11-25T21:56:47.637000+05:30",
+        "type": "TaskSucceeded",
+        "state": null
+    },
+    {
+        "t": "2026-11-25T21:56:47.650000+05:30",
+        "type": "TaskStateExited",
+        "state": null
+    },
+    {
+        "t": "2026-11-25T21:56:47.650000+05:30",
+        "type": "ChoiceStateEntered",
+        "state": "AnyoneToAsk"
+    },
+    {
+        "t": "2026-11-25T21:56:47.650000+05:30",
+        "type": "ChoiceStateExited",
+        "state": null
+    },
+    {
+        "t": "2026-11-25T21:56:47.650000+05:30",
+        "type": "TaskStateEntered",
+        "state": "SendInvites"
+    },
+    {
+        "t": "2026-11-25T21:56:47.650000+05:30",
+        "type": "TaskScheduled",
+        "state": null
+    },
+    {
+        "t": "2026-11-25T21:56:47.692000+05:30",
+        "type": "TaskStarted",
+        "state": null
+    },
+    {
+        "t": "2026-11-25T21:56:48.612000+05:30",
+        "type": "TaskFailed",
+        "state": null
+    },
+    {
+        "t": "2026-11-25T21:56:48.624000+05:30",
+        "type": "TaskStateExited",
+        "state": null
+    },
+    {
+        "t": "2026-11-25T21:56:48.624000+05:30",
+        "type": "TaskStateEntered",
+        "state": "Finish"
+    },
+    {
+        "t": "2026-11-25T21:56:48.624000+05:30",
+        "type": "TaskScheduled",
+        "state": null
+    },
+    {
+        "t": "2026-11-25T21:56:48.672000+05:30",
+        "type": "TaskStarted",
+        "state": null
+    },
+    {
+        "t": "2026-11-25T21:56:49.012000+05:30",
+        "type": "TaskSucceeded",
+        "state": null
+    },
+    {
+        "t": "2026-11-25T21:56:49.025000+05:30",
+        "type": "TaskStateExited",
+        "state": null
+    },
+    {
+        "t": "2026-11-25T21:56:49.049000+05:30",
+        "type": "ExecutionSucceeded",
+        "state": null
+    }
+]

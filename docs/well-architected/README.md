@@ -1,0 +1,62 @@
+# Well-Architected review: "failures are silent" (F01)
+
+I ran the Agent Toolkit `aws-well-architected-review` skill (full mode, all 216
+best practices of the 6 Cloud Workloads pillars) on Last Pint, fixed its top
+Operational finding, measured the fix with forced failures, then ran the skill
+again on the changed code.
+
+## Two deployments, side by side
+
+| | Code | App |
+|---|---|---|
+| Original, as reviewed | `main`, tag `wa-before` (c4b542c) | https://4vc18fv229.execute-api.us-east-1.amazonaws.com |
+| Fixed | branch `wa-f01-loud-failures`, tag `wa-after` (1d7c583) | https://u04rqqbo3b.execute-api.us-east-1.amazonaws.com |
+
+Both apps behave the same until something breaks. The difference only shows
+when a fault is forced, which needs IAM access (`scripts/drill.sh`), so the
+proof is in [evidence/](evidence/README.md) and the video.
+
+## What the review found
+
+Finding F01 (High): nothing watched the stack. No alarm, no SNS topic. Worse,
+every error path ended quietly: the workflow caught all errors and ran
+`Finish`, so a broken need was shown as "Stopped short ... widen the search"
+(a donor shortage) and the execution ended SUCCEEDED. The simulator ran with
+0 retries and no dead-letter queue; when it crashed, the planner read the
+silence as "0% yield" and started asking donors who were asked recently.
+
+## What changed
+
+- A failed step goes to `RecordFailure`, then a `Fail` state: the need is
+  FAILED (not SHORT), open invites are closed, the board says "system fault,
+  not a donor shortage", and the execution ends FAILED.
+- Failed simulator runs land in an SQS dead-letter queue.
+- EMF metrics for Bedrock fallbacks and refused emails.
+- 6 CloudWatch alarms on one SNS topic. Runbook: [../ALARMS.md](../ALARMS.md).
+- `scripts/drill.sh` breaks one permission with an IAM Deny to test each alarm.
+
+## Result
+
+| Drill | Before | After |
+|---|---|---|
+| Workflow cannot start the simulator | SUCCEEDED, "Stopped short", no alarm | FAILED, red "system fault" on the board, alarms published to SNS 38 s and 71 s after the failure |
+| Simulator crashes | Silent; planner made worse choices | `lambda-errors` and `simulator-dlq` fired; 3 failed runs in the queue, ready to replay |
+| SES refuses an email | Log line only | Board event and the `email-failed` alarm |
+| No fault (control) | n/a | FILLED, no alarm changed state |
+
+The review's goal was "a forced failure emails the owner within 5 minutes".
+Measured: 38 to 71 seconds.
+
+Second review: 7 of the 9 F01 best practices improved (REL11-BP01 Not
+Implemented / High to Partially / Medium; REL05-BP04 now Implemented).
+OPS06-BP01 did not move and REL07-BP02 got worse. The second run also found
+new gaps in the fix: alarms email nobody unless `AlertEmail` is set, one fault
+fires two alarms, and nothing acts on an alarm automatically. See
+[review-before-after.md](review-before-after.md), sections 1 and 5.
+
+## Files
+
+- [review-before.md](review-before.md): first full review, with [ledger-before/](ledger-before/) (one row per best practice, with quotes from the page read)
+- [review-after.md](review-after.md): second full review, with [ledger-after/](ledger-after/)
+- [review-before-after.md](review-before-after.md): what moved and why. 72 of the 96 changes come from the second run grading unchanged code differently, not from the fix; this file separates them.
+- [evidence/](evidence/README.md): board JSON and screenshots, Step Functions history, alarm history for every drill, recorded with `scripts/run_need.sh`

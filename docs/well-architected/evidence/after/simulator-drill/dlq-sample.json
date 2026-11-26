@@ -1,0 +1,10 @@
+{
+ "condition": "RetriesExhausted",
+ "approximateInvokeCount": 1,
+ "payload": {
+  "needId": "UFZ9aCLZtAH0",
+  "wave": 2
+ },
+ "errorType": "ClientError",
+ "errorMessage": "An error occurred (AccessDeniedException) when calling the Query operation: User: arn:aws:sts::<account-id>:assumed-role/last-pint-test-SimulatorFunctionRole-0P"
+}

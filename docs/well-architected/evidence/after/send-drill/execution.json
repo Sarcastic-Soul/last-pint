@@ -1,0 +1,7 @@
+{
+    "status": "FAILED",
+    "error": "WaveFailed",
+    "cause": "A step failed after its retries. The need was marked FAILED and its open invites were closed.",
+    "start": "2026-11-25T22:20:38.460000+05:30",
+    "stop": "2026-11-25T22:20:41.029000+05:30"
+}

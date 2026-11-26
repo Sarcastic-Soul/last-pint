@@ -1,0 +1,258 @@
+{
+    "need": {
+        "id": "KTLhFIFkrUj2",
+        "kind": "blood",
+        "bloodType": "O-",
+        "component": "whole_blood",
+        "skills": [],
+        "count": 6,
+        "filled": 0,
+        "status": "FAILED",
+        "deadlineLocal": "2026-11-27T17:00",
+        "location": null,
+        "text": "Short on O-negative, need 6 donors by Friday 5pm",
+        "waveNo": 1,
+        "model": "mistral.ministral-3-14b-instruct",
+        "aiCalls": 2,
+        "scale": 180,
+        "finishedAt": 1795625440,
+        "failedStep": "SendInvites",
+        "label": "6 O- donors",
+        "when": "Fri 27 Nov, 17:00",
+        "demoNow": "Wed 25 Nov, 22:25",
+        "hoursLeft": 42.6,
+        "maxWaves": 3
+    },
+    "waves": [
+        {
+            "wave": 1,
+            "policy": {
+                "allow_recently_asked": false,
+                "priority": "fast_reply",
+                "reasoning": "First wave with 42+ hours left. Fresh donors alone (26.6 expected yes) exceed 6 slots * 1.3 (7.8). Focus on fast replies to fill slots quickly, leaving time for adjustments.",
+                "safety_factor": 1.3,
+                "wait_minutes": 300
+            },
+            "notes": [],
+            "source": "mistral.ministral-3-14b-instruct",
+            "expectedYes": 8.28,
+            "waitSeconds": 75,
+            "slotsLeft": 6,
+            "startedAt": 1795625439,
+            "invited": 14
+        }
+    ],
+    "invites": [
+        {
+            "name": "Asha R.",
+            "wave": 1,
+            "status": "CLOSED",
+            "hero": true,
+            "simulated": false,
+            "channel": "email",
+            "subject": "O- donors needed by Fri 27 Nov, 17:00",
+            "message": "Hi Asha,\n\nCity Blood Bank is short on O- blood and needs donors by Fri 27 Nov, 17:00. Our records say you are eligible to give again.\n\nCan you come? Answer here: https://u04rqqbo3b.execute-api.us-east-1.amazonaws.com/r/KTLhFIFkrUj2.7enpvb4v7oeQBGS9W7pRvA\n\nIf enough people say yes before you, we will tell you and you do not need to come. Thank you.",
+            "recentlyAsked": false,
+            "yesRate": 0.8,
+            "replyMinutes": 10
+        },
+        {
+            "name": "Bea D.",
+            "wave": 1,
+            "status": "CLOSED",
+            "hero": false,
+            "simulated": true,
+            "channel": "outbox",
+            "subject": "O- donors needed by Fri 27 Nov, 17:00",
+            "message": "Hi Bea,\n\nCity Blood Bank is short on O- blood and needs donors by Fri 27 Nov, 17:00. Our records say you are eligible to give again.\n\nCan you come? Answer here: https://u04rqqbo3b.execute-api.us-east-1.amazonaws.com/r/KTLhFIFkrUj2.AGMC0WgrjUy0k4DWdE8DWA\n\nIf enough people say yes before you, we will tell you and you do not need to come. Thank you.",
+            "recentlyAsked": false,
+            "yesRate": 0.37,
+            "replyMinutes": 10
+        },
+        {
+            "name": "Chen V.",
+            "wave": 1,
+            "status": "CLOSED",
+            "hero": false,
+            "simulated": true,
+            "channel": "outbox",
+            "subject": "O- donors needed by Fri 27 Nov, 17:00",
+            "message": "Hi Chen,\n\nCity Blood Bank is short on O- blood and needs donors by Fri 27 Nov, 17:00. Our records say you are eligible to give again.\n\nCan you come? Answer here: https://u04rqqbo3b.execute-api.us-east-1.amazonaws.com/r/KTLhFIFkrUj2.URV8jrm3w5Yj8PxszwhBsA\n\nIf enough people say yes before you, we will tell you and you do not need to come. Thank you.",
+            "recentlyAsked": false,
+            "yesRate": 0.41,
+            "replyMinutes": 15
+        },
+        {
+            "name": "Jaya V.",
+            "wave": 1,
+            "status": "CLOSED",
+            "hero": false,
+            "simulated": true,
+            "channel": "outbox",
+            "subject": "O- donors needed by Fri 27 Nov, 17:00",
+            "message": "Hi Jaya,\n\nCity Blood Bank is short on O- blood and needs donors by Fri 27 Nov, 17:00. Our records say you are eligible to give again.\n\nCan you come? Answer here: https://u04rqqbo3b.execute-api.us-east-1.amazonaws.com/r/KTLhFIFkrUj2.WBz_aeVQIbVL2h51OV_xhA\n\nIf enough people say yes before you, we will tell you and you do not need to come. Thank you.",
+            "recentlyAsked": false,
+            "yesRate": 0.51,
+            "replyMinutes": 15
+        },
+        {
+            "name": "Leila S.",
+            "wave": 1,
+            "status": "CLOSED",
+            "hero": true,
+            "simulated": false,
+            "channel": "outbox",
+            "subject": "O- donors needed by Fri 27 Nov, 17:00",
+            "message": "Hi Leila,\n\nCity Blood Bank is short on O- blood and needs donors by Fri 27 Nov, 17:00. Our records say you are eligible to give again.\n\nCan you come? Answer here: https://u04rqqbo3b.execute-api.us-east-1.amazonaws.com/r/KTLhFIFkrUj2.g_m5jHaPabQ9Yw3n_nVyvA\n\nIf enough people say yes before you, we will tell you and you do not need to come. Thank you.",
+            "recentlyAsked": false,
+            "yesRate": 0.8,
+            "replyMinutes": 10
+        },
+        {
+            "name": "Lina G.",
+            "wave": 1,
+            "status": "CLOSED",
+            "hero": false,
+            "simulated": true,
+            "channel": "outbox",
+            "subject": "O- donors needed by Fri 27 Nov, 17:00",
+            "message": "Hi Lina,\n\nCity Blood Bank is short on O- blood and needs donors by Fri 27 Nov, 17:00. Our records say you are eligible to give again.\n\nCan you come? Answer here: https://u04rqqbo3b.execute-api.us-east-1.amazonaws.com/r/KTLhFIFkrUj2.HrZ_TwxVmtknU0Ca_b8jlg\n\nIf enough people say yes before you, we will tell you and you do not need to come. Thank you.",
+            "recentlyAsked": false,
+            "yesRate": 0.39,
+            "replyMinutes": 15
+        },
+        {
+            "name": "Manoj P.",
+            "wave": 1,
+            "status": "CLOSED",
+            "hero": false,
+            "simulated": true,
+            "channel": "outbox",
+            "subject": "O- donors needed by Fri 27 Nov, 17:00",
+            "message": "Hi Manoj,\n\nCity Blood Bank is short on O- blood and needs donors by Fri 27 Nov, 17:00. Our records say you are eligible to give again.\n\nCan you come? Answer here: https://u04rqqbo3b.execute-api.us-east-1.amazonaws.com/r/KTLhFIFkrUj2.yKyDs_WUC5KWlqmfKsD6xw\n\nIf enough people say yes before you, we will tell you and you do not need to come. Thank you.",
+            "recentlyAsked": false,
+            "yesRate": 0.75,
+            "replyMinutes": 20
+        },
+        {
+            "name": "Quinn C.",
+            "wave": 1,
+            "status": "CLOSED",
+            "hero": false,
+            "simulated": true,
+            "channel": "outbox",
+            "subject": "O- donors needed by Fri 27 Nov, 17:00",
+            "message": "Hi Quinn,\n\nCity Blood Bank is short on O- blood and needs donors by Fri 27 Nov, 17:00. Our records say you are eligible to give again.\n\nCan you come? Answer here: https://u04rqqbo3b.execute-api.us-east-1.amazonaws.com/r/KTLhFIFkrUj2.1szLjvyppwlgGjB6zLZEDQ\n\nIf enough people say yes before you, we will tell you and you do not need to come. Thank you.",
+            "recentlyAsked": false,
+            "yesRate": 0.7,
+            "replyMinutes": 20
+        },
+        {
+            "name": "Quinn Y.",
+            "wave": 1,
+            "status": "CLOSED",
+            "hero": false,
+            "simulated": true,
+            "channel": "outbox",
+            "subject": "O- donors needed by Fri 27 Nov, 17:00",
+            "message": "Hi Quinn,\n\nCity Blood Bank is short on O- blood and needs donors by Fri 27 Nov, 17:00. Our records say you are eligible to give again.\n\nCan you come? Answer here: https://u04rqqbo3b.execute-api.us-east-1.amazonaws.com/r/KTLhFIFkrUj2.NPq2Z25w-7accbRiO2U0-w\n\nIf enough people say yes before you, we will tell you and you do not need to come. Thank you.",
+            "recentlyAsked": false,
+            "yesRate": 0.58,
+            "replyMinutes": 20
+        },
+        {
+            "name": "Ravi W.",
+            "wave": 1,
+            "status": "CLOSED",
+            "hero": false,
+            "simulated": true,
+            "channel": "outbox",
+            "subject": "O- donors needed by Fri 27 Nov, 17:00",
+            "message": "Hi Ravi,\n\nCity Blood Bank is short on O- blood and needs donors by Fri 27 Nov, 17:00. Our records say you are eligible to give again.\n\nCan you come? Answer here: https://u04rqqbo3b.execute-api.us-east-1.amazonaws.com/r/KTLhFIFkrUj2.zu46tNzbr1txWDnV81N6Kg\n\nIf enough people say yes before you, we will tell you and you do not need to come. Thank you.",
+            "recentlyAsked": false,
+            "yesRate": 0.49,
+            "replyMinutes": 10
+        },
+        {
+            "name": "Sana N.",
+            "wave": 1,
+            "status": "CLOSED",
+            "hero": false,
+            "simulated": true,
+            "channel": "outbox",
+            "subject": "O- donors needed by Fri 27 Nov, 17:00",
+            "message": "Hi Sana,\n\nCity Blood Bank is short on O- blood and needs donors by Fri 27 Nov, 17:00. Our records say you are eligible to give again.\n\nCan you come? Answer here: https://u04rqqbo3b.execute-api.us-east-1.amazonaws.com/r/KTLhFIFkrUj2.Paebn2cHfCsf5LjddT55uw\n\nIf enough people say yes before you, we will tell you and you do not need to come. Thank you.",
+            "recentlyAsked": false,
+            "yesRate": 0.68,
+            "replyMinutes": 15
+        },
+        {
+            "name": "Tara C.",
+            "wave": 1,
+            "status": "CLOSED",
+            "hero": false,
+            "simulated": true,
+            "channel": "outbox",
+            "subject": "O- donors needed by Fri 27 Nov, 17:00",
+            "message": "Hi Tara,\n\nCity Blood Bank is short on O- blood and needs donors by Fri 27 Nov, 17:00. Our records say you are eligible to give again.\n\nCan you come? Answer here: https://u04rqqbo3b.execute-api.us-east-1.amazonaws.com/r/KTLhFIFkrUj2.GkNKrfkBej_C6z_oDPBp_w\n\nIf enough people say yes before you, we will tell you and you do not need to come. Thank you.",
+            "recentlyAsked": false,
+            "yesRate": 0.46,
+            "replyMinutes": 15
+        },
+        {
+            "name": "Tariq M.",
+            "wave": 1,
+            "status": "CLOSED",
+            "hero": true,
+            "simulated": false,
+            "channel": "outbox",
+            "subject": "O- donors needed by Fri 27 Nov, 17:00",
+            "message": "Hi Tariq,\n\nCity Blood Bank is short on O- blood and needs donors by Fri 27 Nov, 17:00. Our records say you are eligible to give again.\n\nCan you come? Answer here: https://u04rqqbo3b.execute-api.us-east-1.amazonaws.com/r/KTLhFIFkrUj2.Ckij2h736F7fZAN8DvfBjg\n\nIf enough people say yes before you, we will tell you and you do not need to come. Thank you.",
+            "recentlyAsked": false,
+            "yesRate": 0.8,
+            "replyMinutes": 10
+        },
+        {
+            "name": "Yusuf G.",
+            "wave": 1,
+            "status": "CLOSED",
+            "hero": false,
+            "simulated": true,
+            "channel": "outbox",
+            "subject": "O- donors needed by Fri 27 Nov, 17:00",
+            "message": "Hi Yusuf,\n\nCity Blood Bank is short on O- blood and needs donors by Fri 27 Nov, 17:00. Our records say you are eligible to give again.\n\nCan you come? Answer here: https://u04rqqbo3b.execute-api.us-east-1.amazonaws.com/r/KTLhFIFkrUj2.MekRWuXJuBmtFD48gN9jSA\n\nIf enough people say yes before you, we will tell you and you do not need to come. Thank you.",
+            "recentlyAsked": false,
+            "yesRate": 0.54,
+            "replyMinutes": 10
+        }
+    ],
+    "events": [
+        {
+            "text": "Need created: 6 O- donors by Fri 27 Nov, 17:00. Read by mistral.ministral-3-14b-instruct.",
+            "kind": "info",
+            "at": 1795625438364
+        },
+        {
+            "text": "Wave 1: asking 14 people for 6 open slots (about 8.3 yes expected). First wave with 42+ hours left. Fresh donors alone (26.6 expected yes) exceed 6 slots * 1.3 (7.8). Focus on fast replies to fill slots quickly, leaving time for adjustments.",
+            "kind": "wave",
+            "at": 1795625439683
+        },
+        {
+            "text": "Emailed 1 real inbox; the rest went to the outbox.",
+            "kind": "info",
+            "at": 1795625440377
+        },
+        {
+            "text": "Stopped by a system fault in SendInvites (ClientError) at 0/6 booked. This is not a donor shortage. An alarm was raised for the operator and 14 open invites were closed.",
+            "kind": "fail",
+            "at": 1795625440957
+        }
+    ],
+    "cost": {
+        "bedrock": 0.000363,
+        "stepFunctions": 0.0002,
+        "total": 0.000563,
+        "tokensIn": 1601,
+        "tokensOut": 212
+    }
+}
