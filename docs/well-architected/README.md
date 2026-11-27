@@ -10,7 +10,7 @@ again on the changed code.
 | | Code | App |
 |---|---|---|
 | Original, as reviewed | `main`, tag `wa-before` (c4b542c) | https://4vc18fv229.execute-api.us-east-1.amazonaws.com |
-| Fixed | branch `wa-f01-loud-failures`, tag `wa-after` (1d7c583) | https://u04rqqbo3b.execute-api.us-east-1.amazonaws.com |
+| Fixed | branch `wa-f01-loud-failures` (tag `wa-after` = the F01 fix; the branch head adds the follow-ups below) | https://u04rqqbo3b.execute-api.us-east-1.amazonaws.com |
 
 Both apps behave the same until something breaks. The difference only shows
 when a fault is forced, which needs IAM access (`scripts/drill.sh`), so the
@@ -32,20 +32,20 @@ silence as "0% yield" and started asking donors who were asked recently.
   not a donor shortage", and the execution ends FAILED.
 - Failed simulator runs land in an SQS dead-letter queue.
 - EMF metrics for Bedrock fallbacks and refused emails.
-- 6 CloudWatch alarms on one SNS topic. Runbook: [../ALARMS.md](../ALARMS.md).
+- 6 CloudWatch alarms behind one composite alarm that emails, so one fault is one email. Runbook: [../ALARMS.md](../ALARMS.md).
 - `scripts/drill.sh` breaks one permission with an IAM Deny to test each alarm.
 
 ## Result
 
 | Drill | Before | After |
 |---|---|---|
-| Workflow cannot start the simulator | SUCCEEDED, "Stopped short", no alarm | FAILED, red "system fault" on the board, alarms published to SNS 38 s and 71 s after the failure |
+| Workflow cannot start the simulator | SUCCEEDED, "The coordinator should widen the search", no alarm | FAILED, red "system fault" on the board, alert email 23 to 71 s after the failure |
 | Simulator crashes | Silent; planner made worse choices | `lambda-errors` and `simulator-dlq` fired; 3 failed runs in the queue, ready to replay |
 | SES refuses an email | Log line only | Board event and the `email-failed` alarm |
 | No fault (control) | n/a | FILLED, no alarm changed state |
 
 The review's goal was "a forced failure emails the owner within 5 minutes".
-Measured: 38 to 71 seconds.
+Measured: 23 to 71 seconds.
 
 Second review: 7 of the 9 F01 best practices improved (REL11-BP01 Not
 Implemented / High to Partially / Medium; REL05-BP04 now Implemented).
@@ -53,6 +53,21 @@ OPS06-BP01 did not move and REL07-BP02 got worse. The second run also found
 new gaps in the fix: alarms email nobody unless `AlertEmail` is set, one fault
 fires two alarms, and nothing acts on an alarm automatically. See
 [review-before-after.md](review-before-after.md), sections 1 and 5.
+
+## Follow-ups from the second review (commit de26d1b)
+
+- `AlertEmail` is required: no default, it must look like an email, and
+  `scripts/deploy.sh` stops early without it. The alert subscription and the
+  budget are always created.
+- One fault, one email: the six alarms are console-only and one composite
+  alarm, `<stack>-system-fault`, emails when any fires and when all clear.
+- Found by a drill while testing that: with a 1-minute window, `lambda-errors`
+  missed a real Lambda error because its data point landed after that minute
+  was checked. Alarms now fire on 1 bad point in the last 3 minutes. Rerun:
+  `lambda-errors` fired at 59 s, `workflow-failed` 22 s later, one email.
+  Details in [evidence/](evidence/README.md).
+
+Still open: nothing acts on an alarm automatically, and F02 (table backup).
 
 ## Files
 

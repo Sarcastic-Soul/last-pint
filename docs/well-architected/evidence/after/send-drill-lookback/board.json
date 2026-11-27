@@ -1,0 +1,162 @@
+{
+    "need": {
+        "id": "3awXpJZhOagF",
+        "kind": "blood",
+        "bloodType": "B+",
+        "component": "whole_blood",
+        "skills": [],
+        "count": 3,
+        "filled": 0,
+        "status": "FAILED",
+        "deadlineLocal": "2026-11-28T18:00",
+        "location": null,
+        "text": "Need 3 B+ donors by tomorrow 6pm",
+        "waveNo": 1,
+        "model": "mistral.ministral-3-14b-instruct",
+        "aiCalls": 2,
+        "scale": 180,
+        "finishedAt": 1795756938,
+        "failedStep": "SendInvites",
+        "label": "3 B+ donors",
+        "when": "Sat 28 Nov, 18:00",
+        "demoNow": "Fri 27 Nov, 11:00",
+        "hoursLeft": 31.0,
+        "maxWaves": 3
+    },
+    "waves": [
+        {
+            "wave": 1,
+            "policy": {
+                "allow_recently_asked": false,
+                "priority": "balanced",
+                "reasoning": "First wave with 31 hours left. Fresh donors (16 expected yes) easily cover 3 slots x 1.3=3.9. No need to ask recently contacted. Balanced priority fits ample time. Wait 120 minutes to allow replies while leaving room for adjustments.",
+                "safety_factor": 1.3,
+                "wait_minutes": 120
+            },
+            "notes": [],
+            "source": "mistral.ministral-3-14b-instruct",
+            "expectedYes": 3.96,
+            "waitSeconds": 40,
+            "slotsLeft": 3,
+            "startedAt": 1795756938,
+            "invited": 7
+        }
+    ],
+    "invites": [
+        {
+            "name": "Arjun S.",
+            "wave": 1,
+            "status": "CLOSED",
+            "hero": false,
+            "simulated": true,
+            "channel": "outbox",
+            "subject": "B+ donors needed by Sat 28 Nov, 18:00",
+            "message": "Hi Arjun,\n\nCity Blood Bank is short on B+ blood and needs donors by Sat 28 Nov, 18:00. Our records say you are eligible to give again.\n\nCan you come? Answer here: https://u04rqqbo3b.execute-api.us-east-1.amazonaws.com/r/3awXpJZhOagF.L62hSfbt6Xrh82U3vrp7Jg\n\nIf enough people say yes before you, we will tell you and you do not need to come. Thank you.",
+            "recentlyAsked": false,
+            "yesRate": 0.74,
+            "replyMinutes": 45
+        },
+        {
+            "name": "Hugo D.",
+            "wave": 1,
+            "status": "CLOSED",
+            "hero": false,
+            "simulated": true,
+            "channel": "outbox",
+            "subject": "B+ donors needed by Sat 28 Nov, 18:00",
+            "message": "Hi Hugo,\n\nCity Blood Bank is short on B+ blood and needs donors by Sat 28 Nov, 18:00. Our records say you are eligible to give again.\n\nCan you come? Answer here: https://u04rqqbo3b.execute-api.us-east-1.amazonaws.com/r/3awXpJZhOagF.sIT_N-jAy-uE_e3N1x_DWg\n\nIf enough people say yes before you, we will tell you and you do not need to come. Thank you.",
+            "recentlyAsked": false,
+            "yesRate": 0.52,
+            "replyMinutes": 60
+        },
+        {
+            "name": "Leila I.",
+            "wave": 1,
+            "status": "CLOSED",
+            "hero": false,
+            "simulated": true,
+            "channel": "outbox",
+            "subject": "B+ donors needed by Sat 28 Nov, 18:00",
+            "message": "Hi Leila,\n\nCity Blood Bank is short on B+ blood and needs donors by Sat 28 Nov, 18:00. Our records say you are eligible to give again.\n\nCan you come? Answer here: https://u04rqqbo3b.execute-api.us-east-1.amazonaws.com/r/3awXpJZhOagF.10Qf6Wt3tLfDXalfM5X0GA\n\nIf enough people say yes before you, we will tell you and you do not need to come. Thank you.",
+            "recentlyAsked": false,
+            "yesRate": 0.69,
+            "replyMinutes": 120
+        },
+        {
+            "name": "Neha A.",
+            "wave": 1,
+            "status": "CLOSED",
+            "hero": false,
+            "simulated": true,
+            "channel": "outbox",
+            "subject": "B+ donors needed by Sat 28 Nov, 18:00",
+            "message": "Hi Neha,\n\nCity Blood Bank is short on B+ blood and needs donors by Sat 28 Nov, 18:00. Our records say you are eligible to give again.\n\nCan you come? Answer here: https://u04rqqbo3b.execute-api.us-east-1.amazonaws.com/r/3awXpJZhOagF.-Ceb2toYX4Bcl8NYaghIZw\n\nIf enough people say yes before you, we will tell you and you do not need to come. Thank you.",
+            "recentlyAsked": false,
+            "yesRate": 0.47,
+            "replyMinutes": 20
+        },
+        {
+            "name": "Omar D.",
+            "wave": 1,
+            "status": "CLOSED",
+            "hero": false,
+            "simulated": true,
+            "channel": "outbox",
+            "subject": "B+ donors needed by Sat 28 Nov, 18:00",
+            "message": "Hi Omar,\n\nCity Blood Bank is short on B+ blood and needs donors by Sat 28 Nov, 18:00. Our records say you are eligible to give again.\n\nCan you come? Answer here: https://u04rqqbo3b.execute-api.us-east-1.amazonaws.com/r/3awXpJZhOagF.OIpYeQHrtQRcMxA2tXSktQ\n\nIf enough people say yes before you, we will tell you and you do not need to come. Thank you.",
+            "recentlyAsked": false,
+            "yesRate": 0.38,
+            "replyMinutes": 10
+        },
+        {
+            "name": "Tomas K.",
+            "wave": 1,
+            "status": "CLOSED",
+            "hero": false,
+            "simulated": true,
+            "channel": "outbox",
+            "subject": "B+ donors needed by Sat 28 Nov, 18:00",
+            "message": "Hi Tomas,\n\nCity Blood Bank is short on B+ blood and needs donors by Sat 28 Nov, 18:00. Our records say you are eligible to give again.\n\nCan you come? Answer here: https://u04rqqbo3b.execute-api.us-east-1.amazonaws.com/r/3awXpJZhOagF.oKBMigU6-mgNOlfFwzETZQ\n\nIf enough people say yes before you, we will tell you and you do not need to come. Thank you.",
+            "recentlyAsked": false,
+            "yesRate": 0.53,
+            "replyMinutes": 20
+        },
+        {
+            "name": "Varun B.",
+            "wave": 1,
+            "status": "CLOSED",
+            "hero": false,
+            "simulated": true,
+            "channel": "outbox",
+            "subject": "B+ donors needed by Sat 28 Nov, 18:00",
+            "message": "Hi Varun,\n\nCity Blood Bank is short on B+ blood and needs donors by Sat 28 Nov, 18:00. Our records say you are eligible to give again.\n\nCan you come? Answer here: https://u04rqqbo3b.execute-api.us-east-1.amazonaws.com/r/3awXpJZhOagF.P4Ia84ZxhGUi_sTorOevWA\n\nIf enough people say yes before you, we will tell you and you do not need to come. Thank you.",
+            "recentlyAsked": false,
+            "yesRate": 0.63,
+            "replyMinutes": 15
+        }
+    ],
+    "events": [
+        {
+            "text": "Need created: 3 B+ donors by Sat 28 Nov, 18:00. Read by mistral.ministral-3-14b-instruct.",
+            "kind": "info",
+            "at": 1795756935334
+        },
+        {
+            "text": "Wave 1: asking 7 people for 3 open slots (about 4.0 yes expected). First wave with 31 hours left. Fresh donors (16 expected yes) easily cover 3 slots x 1.3=3.9. No need to ask recently contacted. Balanced priority fits ample time. Wait 120 minutes to allow replies while leaving room for adjustments.",
+            "kind": "wave",
+            "at": 1795756938326
+        },
+        {
+            "text": "Stopped by a system fault in SendInvites (ClientError) at 0/3 booked. This is not a donor shortage. An alarm was raised for the operator and 7 open invites were closed.",
+            "kind": "fail",
+            "at": 1795756939126
+        }
+    ],
+    "cost": {
+        "bedrock": 0.000358,
+        "stepFunctions": 0.0002,
+        "total": 0.000558,
+        "tokensIn": 1598,
+        "tokensOut": 190
+    }
+}

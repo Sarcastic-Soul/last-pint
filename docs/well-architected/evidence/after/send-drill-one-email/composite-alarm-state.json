@@ -1,0 +1,68 @@
+{
+    "version": "1.0",
+    "oldState": {
+        "stateValue": "OK",
+        "stateReason": "arn:aws:cloudwatch:us-east-1:<account-id>:alarm:last-pint-test-system-fault was created and its alarm rule evaluates to OK",
+        "stateReasonData": {
+            "triggeringAlarms": [
+                {
+                    "arn": "arn:aws:cloudwatch:us-east-1:<account-id>:alarm:last-pint-test-email-failed",
+                    "state": {
+                        "value": "OK",
+                        "timestamp": "2026-11-25T17:10:41.640+0000"
+                    }
+                },
+                {
+                    "arn": "arn:aws:cloudwatch:us-east-1:<account-id>:alarm:last-pint-test-simulator-dlq",
+                    "state": {
+                        "value": "OK",
+                        "timestamp": "2026-11-25T16:53:03.014+0000"
+                    }
+                },
+                {
+                    "arn": "arn:aws:cloudwatch:us-east-1:<account-id>:alarm:last-pint-test-workflow-failed",
+                    "state": {
+                        "value": "OK",
+                        "timestamp": "2026-11-25T16:52:52.571+0000"
+                    }
+                },
+                {
+                    "arn": "arn:aws:cloudwatch:us-east-1:<account-id>:alarm:last-pint-test-lambda-errors",
+                    "state": {
+                        "value": "OK",
+                        "timestamp": "2026-11-25T16:52:19.641+0000"
+                    }
+                },
+                {
+                    "arn": "arn:aws:cloudwatch:us-east-1:<account-id>:alarm:last-pint-test-api-5xx",
+                    "state": {
+                        "value": "OK",
+                        "timestamp": "2026-11-25T16:45:50.065+0000"
+                    }
+                },
+                {
+                    "arn": "arn:aws:cloudwatch:us-east-1:<account-id>:alarm:last-pint-test-ai-unavailable",
+                    "state": {
+                        "value": "OK",
+                        "timestamp": "2026-11-25T16:45:31.682+0000"
+                    }
+                }
+            ]
+        }
+    },
+    "newState": {
+        "stateValue": "ALARM",
+        "stateReason": "arn:aws:cloudwatch:us-east-1:<account-id>:alarm:last-pint-test-workflow-failed transitioned to ALARM at Friday 27 November, 2026 05:16:05 UTC",
+        "stateReasonData": {
+            "triggeringAlarms": [
+                {
+                    "arn": "arn:aws:cloudwatch:us-east-1:<account-id>:alarm:last-pint-test-workflow-failed",
+                    "state": {
+                        "value": "ALARM",
+                        "timestamp": "2026-11-27T05:16:05.369+0000"
+                    }
+                }
+            ]
+        }
+    }
+}

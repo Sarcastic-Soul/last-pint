@@ -18,8 +18,19 @@ and, after the fix, the alarm state and SNS action history.
 | `ses`: workflow cannot send email | Not re-run on the old code. In the old code a refused email only wrote a log line (`workflow.py` `send`, `log.warning`) and quietly went to the outbox. | Board event "Email could not be sent to Asha R. The invite is in the outbox instead." `EmailSendFailed` EMF metric = 1, `email-failed` alarm fired at 22:34:41 and published to SNS. Need still FILLED 6/6 from other donors. |
 | Control: no fault | n/a | Need FILLED 3/3 in 1 wave, execution SUCCEEDED, no alarm changed state: no false alarms. |
 
+## Follow-up after the second review (2026-11-27, commit de26d1b)
+
+The second review found that one fault fired two emails and that the alert email was
+optional. The fix: one composite alarm, `system-fault`, is the only thing that emails; the
+six alarms are console-only; `AlertEmail` is required. Two `send` drills on the fixed stack:
+
+| Run | What happened |
+|---|---|
+| `after/send-drill-one-email` (alarms looked at 1 of 1 minutes) | Failure 05:15:42 UTC. `workflow-failed` fired, `system-fault` emailed at 05:16:05 (23 s) and again when it cleared. But `lambda-errors` **never fired**, although the Lambda `Errors` metric shows 1 for 05:15. Its data point landed after the 05:16:19 check of the 05:15 minute, and the next check looked only at 05:16. A real Lambda error, missed. |
+| `after/send-drill-lookback` (alarms look at the last 3 minutes, 1 bad point fires) | Failure 05:22:19 UTC. `lambda-errors` fired at 05:23:18 (59 s), `system-fault` emailed at 05:23:18, `workflow-failed` fired 22 s later at 05:23:40 and sent **no second email**. All cleared by 05:26:40, one "OK" email. One fault, two child alarms, one alert. |
+
 The review's SMART goal for F01 was "a forced failure emails the owner within 5 minutes".
-Measured: 38 to 71 seconds from failure to the SNS publish.
+Measured: 23 to 71 seconds from failure to the SNS publish across all `send` runs.
 
 ## Notes
 

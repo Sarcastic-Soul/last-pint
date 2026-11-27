@@ -1,0 +1,4 @@
+2026-11-27T10:56:40.800000+05:30	Action	Successfully executed action arn:aws:sns:us-east-1:<account-id>:last-pint-test-alerts
+2026-11-27T10:56:40.747000+05:30	StateUpdate	Alarm updated from ALARM to OK
+2026-11-27T10:53:18.693000+05:30	Action	Successfully executed action arn:aws:sns:us-east-1:<account-id>:last-pint-test-alerts
+2026-11-27T10:53:18.639000+05:30	StateUpdate	Alarm updated from OK to ALARM
