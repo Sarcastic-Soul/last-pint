@@ -42,8 +42,9 @@ donor clicks yes ── api Lambda ── DynamoDB transaction:
   costs about $0.002.
 - **Failures are loud.** A step that fails after its retries marks the need
   FAILED (not "short"), closes its open invites and ends the execution FAILED.
-  Six CloudWatch alarms email `ALERT_EMAIL` on failed workflows, Lambda errors,
-  API 5xx, a dead-lettered simulator run, Bedrock outages and refused emails.
+  Six CloudWatch alarms watch failed workflows, Lambda errors, API 5xx, a
+  dead-lettered simulator run, Bedrock outages and refused emails; one composite
+  alarm emails `ALERT_EMAIL` once per fault and names the alarm that tripped it.
   `scripts/drill.sh` breaks one permission on purpose to prove it. See
   `docs/ALARMS.md`. This came out of an AWS Well-Architected review; the
   reports, the before/after drills and both deployments are in
@@ -66,12 +67,12 @@ Needs AWS CLI, SAM CLI, and Bedrock model access in `us-east-1` for
 `mistral.ministral-3-14b-instruct` and `us.amazon.nova-2-lite-v1:0`.
 
 ```bash
-cp .env.example .env     # fill in SES sender, hero inboxes, alert email (all optional)
+cp .env.example .env     # set ALERT_EMAIL (required); SES sender and hero inboxes are optional
 ./scripts/deploy.sh      # prints the app URL
 STACK_NAME=last-pint-test ./scripts/deploy.sh   # a second stack; this name wins over .env
 ```
 
-With `ALERT_EMAIL` set, SNS sends a confirmation email on the first deploy.
+SNS sends a confirmation email to `ALERT_EMAIL` on the first deploy.
 Click it, or the alarms will change state without emailing anyone.
 
 ## Test

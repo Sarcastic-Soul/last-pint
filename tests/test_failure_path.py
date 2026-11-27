@@ -232,12 +232,51 @@ def test_simulator_failures_land_in_a_queue(template):
     assert template["Resources"]["SimulatorDlq"]["Type"] == "AWS::SQS::Queue"
 
 
-def test_every_alarm_notifies_the_topic(template):
-    alarms = {k: v for k, v in template["Resources"].items() if v["Type"] == "AWS::CloudWatch::Alarm"}
+def test_one_fault_sends_one_email(template):
+    res = template["Resources"]
+    alarms = {k: v for k, v in res.items() if v["Type"] == "AWS::CloudWatch::Alarm"}
     assert len(alarms) == 6
     for name, a in alarms.items():
-        assert a["Properties"]["AlarmActions"] == ["AlertTopic"], name
+        # The single alarms are for the console; emailing from each would send two
+        # emails for one workflow crash (failed execution + Lambda error).
+        assert "AlarmActions" not in a["Properties"] and "OKActions" not in a["Properties"], name
         assert a["Properties"]["TreatMissingData"] == "notBreaching", name
+        # 1 of the last 3 minutes: a data point that lands late still trips the alarm.
+        # With 1 of 1, a Lambda error published after the minute's evaluation was missed.
+        assert a["Properties"]["EvaluationPeriods"] == 3 and a["Properties"]["DatapointsToAlarm"] == 1, name
+    composite = [v for v in res.values() if v["Type"] == "AWS::CloudWatch::CompositeAlarm"]
+    assert len(composite) == 1
+    props = composite[0]["Properties"]
+    assert props["AlarmActions"] == ["AlertTopic"] and props["OKActions"] == ["AlertTopic"]
+    rule = props["AlarmRule"]
+    for name in alarms:
+        assert f'ALARM("${{{name}}}")' in rule, name
+    assert rule.count("ALARM(") == 6 and " AND " not in rule
+
+
+def test_alert_email_is_required(template):
+    param = template["Parameters"]["AlertEmail"]
+    assert "Default" not in param
+    pattern = re.compile(param["AllowedPattern"])
+    assert pattern.match("ops@example.com")
+    assert not pattern.match("") and not pattern.match("not-an-email")
+    # Nothing that emails is optional any more.
+    for name in ("AlertSubscription", "MonthlyBudget"):
+        assert "Condition" not in template["Resources"][name], name
+    assert "HasAlertEmail" not in (ROOT / "template.yaml").read_text()
+
+
+def test_deploy_script_stops_without_alert_email(tmp_path):
+    import subprocess
+    script = (ROOT / "scripts" / "deploy.sh").read_text()
+    head = script[:script.index("sam build")]  # everything before anything touches AWS
+    (tmp_path / "head.sh").write_text(head.replace('cd "$(dirname "$0")/.."', f'cd "{tmp_path}"'))
+    env = {"PATH": os.environ["PATH"]}
+    run = subprocess.run(["bash", str(tmp_path / "head.sh")], env=env, capture_output=True, text=True)
+    assert run.returncode == 1 and "ALERT_EMAIL is not set" in run.stderr
+    run = subprocess.run(["bash", str(tmp_path / "head.sh")], env={**env, "ALERT_EMAIL": "ops@example.com"},
+                         capture_output=True, text=True)
+    assert run.returncode == 0, run.stderr
 
 
 def test_every_custom_metric_the_code_emits_has_an_alarm_or_is_listed(template):

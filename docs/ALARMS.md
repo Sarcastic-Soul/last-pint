@@ -17,11 +17,24 @@ Now every failure leaves a signal a person gets by email:
 | `<stack>-ai-unavailable` | Both Bedrock models failed, or the daily AI budget is used up | Waves use the fixed-rule plan; new needs get "AI is busy" | Bedrock model access and quotas; the `day#ai` counter |
 | `<stack>-email-failed` | SES refused an invite | Board event "Email could not be sent to ...", invite stays in the outbox | SES sandbox and identity verification; the workflow log |
 
-All alarms use 1-minute periods, fire on the first bad data point, treat "no
-data" as OK, and email again when they clear. They go to one SNS topic,
-`<stack>-alerts`. Set `ALERT_EMAIL` in `.env` before deploying, then click the
-confirmation link SNS sends; until then the alarms still change state in the
-CloudWatch console but email nobody.
+All six use 1-minute periods, fire on 1 bad data point in the last 3 minutes
+and treat "no data" as OK. The 3-minute look-back matters: AWS metrics can land
+a minute late, and with a 1-minute window a drill showed `lambda-errors` missing
+a real Lambda error (the point arrived after that minute was checked). They email nobody themselves. One fault often trips two of them (a
+workflow crash is both a failed execution and a Lambda error), so the email
+comes from one composite alarm, `<stack>-system-fault`. It fires when any of the
+six does, its email names the alarm that tripped it (the state reason, with
+`triggeringAlarms`), and it emails again when everything is clear. One fault,
+one email.
+
+While `system-fault` is in ALARM, a second fault sends no new email. Fix the
+first cause and purge the simulator DLQ, or `simulator-dlq` keeps it in ALARM.
+The six alarms still show every fault in the CloudWatch console.
+
+The email goes to the SNS topic `<stack>-alerts`. `ALERT_EMAIL` is required:
+the template rejects a deploy without a valid address and `scripts/deploy.sh`
+stops early. Click the confirmation link SNS sends after the first deploy;
+until then the alarms change state but email nobody.
 
 ## The failure path in the workflow
 
@@ -65,7 +78,7 @@ STACK_NAME=last-pint-test ./scripts/drill.sh status
 
 | Drill | Breaks | Expected |
 |---|---|---|
-| `send` | workflow `lambda:InvokeFunction` | SendInvites fails, need FAILED, `workflow-failed` and `lambda-errors` fire |
+| `send` | workflow `lambda:InvokeFunction` | SendInvites fails, need FAILED, `workflow-failed` and `lambda-errors` fire, one `system-fault` email |
 | `simulator` | simulator `dynamodb:Query` | Simulator crashes, event lands in the DLQ, `lambda-errors` and `simulator-dlq` fire; the need ends SHORT because nobody answered |
 | `ses` | workflow `ses:SendEmail` | Hero invite stays in the outbox with a board event, `email-failed` fires (needs `MAIL_MODE=ses`) |
 | `bedrock` | api and workflow `bedrock:InvokeModel` | Creating a need returns 503, `ai-unavailable` and `api-5xx` fire |
@@ -82,8 +95,6 @@ run one fault per deploy.
 
 - If `RecordFailure` itself fails (for example DynamoDB is down), the need
   stays OPEN on the board. The execution still fails, so the alarm still fires.
-- One fault can fire two alarms (a workflow crash is both a failed execution and
-  a Lambda error). They describe different layers, so both are kept.
 - SQS queue metrics can lag up to about 15 minutes after a queue has been idle
   for hours; the `lambda-errors` alarm catches the same simulator crash within
   minutes.

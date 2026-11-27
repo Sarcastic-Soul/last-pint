@@ -25,10 +25,12 @@ Parameters:
     Description: Optional shared secret (x-create-key header) required to create needs.
   AlertEmail:
     Type: String
-    Default: ""
+    AllowedPattern: '^[^@\s]+@[^@\s]+\.[^@\s]+$'
+    ConstraintDescription: >
+      must be an email address. Without one, a failure alarm would email nobody.
     Description: >
-      Where the monthly $5 budget alert and the failure alarms are emailed (confirm the SNS
-      subscription email once). Empty = no budget and no email; the alarms still exist.
+      Required. Where the failure alarm and the monthly $5 budget alert are emailed. Click the
+      SNS confirmation email once after the first deploy.
   DemoScale:
     Type: Number
     Default: 180
@@ -37,9 +39,6 @@ Parameters:
     Type: String
     Default: "0.8"
     Description: Simulated donors say yes at this fraction of their usual rate.
-
-Conditions:
-  HasAlertEmail: !Not [!Equals [!Ref AlertEmail, ""]]
 
 Globals:
   Function:
@@ -316,8 +315,10 @@ Resources:
             Cause: A step failed after its retries. The need was marked FAILED and its open invites were closed.
 
   # ---------- failure alarms ----------
-  # Every alarm emails the AlertTopic when it fires and again when it clears.
-  # What each one means and what to check first: docs/ALARMS.md.
+  # Six alarms, one per kind of failure, for the console. They email nobody themselves:
+  # one fault often trips two of them (a workflow crash is both a failed execution and a
+  # Lambda error), so the email comes from SystemFaultAlarm, which fires when any of them
+  # does and names the one that tripped it. What each means and what to check: docs/ALARMS.md.
   AlertTopic:
     Type: AWS::SNS::Topic
     Properties:
@@ -328,7 +329,6 @@ Resources:
 
   AlertSubscription:
     Type: AWS::SNS::Subscription
-    Condition: HasAlertEmail
     Properties:
       TopicArn: !Ref AlertTopic
       Protocol: email
@@ -350,11 +350,9 @@ Resources:
         not as a shortage. Open the failed execution in Step Functions; see docs/ALARMS.md.
       ComparisonOperator: GreaterThanOrEqualToThreshold
       Threshold: 1
-      EvaluationPeriods: 1
+      EvaluationPeriods: 3   # look back 3 minutes: AWS metrics can land a minute late
       DatapointsToAlarm: 1
       TreatMissingData: notBreaching
-      AlarmActions: [!Ref AlertTopic]
-      OKActions: [!Ref AlertTopic]
       Metrics:
         - Id: total
           Label: Failed or timed-out executions
@@ -382,11 +380,9 @@ Resources:
         Check the function's log group; see docs/ALARMS.md.
       ComparisonOperator: GreaterThanOrEqualToThreshold
       Threshold: 1
-      EvaluationPeriods: 1
+      EvaluationPeriods: 3   # look back 3 minutes: AWS metrics can land a minute late
       DatapointsToAlarm: 1
       TreatMissingData: notBreaching
-      AlarmActions: [!Ref AlertTopic]
-      OKActions: [!Ref AlertTopic]
       Metrics:
         - Id: total
           Label: Errors and throttles, all functions
@@ -425,11 +421,9 @@ Resources:
       Period: 60
       ComparisonOperator: GreaterThanOrEqualToThreshold
       Threshold: 1
-      EvaluationPeriods: 1
+      EvaluationPeriods: 3   # look back 3 minutes: AWS metrics can land a minute late
       DatapointsToAlarm: 1
       TreatMissingData: notBreaching
-      AlarmActions: [!Ref AlertTopic]
-      OKActions: [!Ref AlertTopic]
 
   SimulatorDlqAlarm:
     Type: AWS::CloudWatch::Alarm
@@ -446,11 +440,9 @@ Resources:
       Period: 60
       ComparisonOperator: GreaterThanOrEqualToThreshold
       Threshold: 1
-      EvaluationPeriods: 1
+      EvaluationPeriods: 3   # look back 3 minutes: AWS metrics can land a minute late
       DatapointsToAlarm: 1
       TreatMissingData: notBreaching
-      AlarmActions: [!Ref AlertTopic]
-      OKActions: [!Ref AlertTopic]
 
   AiUnavailableAlarm:
     Type: AWS::CloudWatch::Alarm
@@ -466,11 +458,9 @@ Resources:
       Period: 60
       ComparisonOperator: GreaterThanOrEqualToThreshold
       Threshold: 1
-      EvaluationPeriods: 1
+      EvaluationPeriods: 3   # look back 3 minutes: AWS metrics can land a minute late
       DatapointsToAlarm: 1
       TreatMissingData: notBreaching
-      AlarmActions: [!Ref AlertTopic]
-      OKActions: [!Ref AlertTopic]
 
   EmailFailedAlarm:
     Type: AWS::CloudWatch::Alarm
@@ -486,16 +476,29 @@ Resources:
       Period: 60
       ComparisonOperator: GreaterThanOrEqualToThreshold
       Threshold: 1
-      EvaluationPeriods: 1
+      EvaluationPeriods: 3   # look back 3 minutes: AWS metrics can land a minute late
       DatapointsToAlarm: 1
       TreatMissingData: notBreaching
+
+  SystemFaultAlarm:
+    Type: AWS::CloudWatch::CompositeAlarm
+    Properties:
+      AlarmName: !Sub ${AWS::StackName}-system-fault
+      AlarmDescription: >
+        Something in Last Pint failed. The email lists which of the six failure alarms fired;
+        docs/ALARMS.md says what each means and what to check first. A new fault while this is
+        already in ALARM sends no second email, so clear the cause (and purge the simulator DLQ).
+      AlarmRule: !Sub >-
+        ALARM("${WorkflowFailedAlarm}") OR ALARM("${LambdaErrorsAlarm}") OR
+        ALARM("${ApiServerErrorsAlarm}") OR ALARM("${SimulatorDlqAlarm}") OR
+        ALARM("${AiUnavailableAlarm}") OR ALARM("${EmailFailedAlarm}")
+      ActionsEnabled: true
       AlarmActions: [!Ref AlertTopic]
       OKActions: [!Ref AlertTopic]
 
   # ---------- spending alarm ----------
   MonthlyBudget:
     Type: AWS::Budgets::Budget
-    Condition: HasAlertEmail
     Properties:
       Budget:
         BudgetName: !Sub ${AWS::StackName}-monthly

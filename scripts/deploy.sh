@@ -7,6 +7,11 @@ cd "$(dirname "$0")/.."
 cli_stack=${STACK_NAME:-}
 [ -f .env ] && set -a && . ./.env && set +a
 STACK_NAME=${cli_stack:-${STACK_NAME:-last-pint}}
+if [ -z "${ALERT_EMAIL:-}" ]; then
+  echo "ALERT_EMAIL is not set (in .env or the environment). It is required: the failure" >&2
+  echo "alarm and the budget alert email it. Example: ALERT_EMAIL=you@example.com" >&2
+  exit 1
+fi
 sam build --cached
 # SAM rejects empty overrides, so pass only the parameters that are set.
 params=()
