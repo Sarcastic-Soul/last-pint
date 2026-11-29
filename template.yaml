@@ -66,7 +66,15 @@ Resources:
   # ---------- data ----------
   Table:
     Type: AWS::DynamoDB::Table
+    # Keep the data if the stack is deleted or the table would be replaced.
+    # `sam delete` then leaves the table behind; delete it by hand if you mean to.
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
     Properties:
+      # Restore to any second in the last 7 days (RPO about 5 minutes).
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: true
+        RecoveryPeriodInDays: 7
       BillingMode: PAY_PER_REQUEST
       # Hard ceiling on DynamoDB throughput, so a flood cannot scale the bill.
       OnDemandThroughput:

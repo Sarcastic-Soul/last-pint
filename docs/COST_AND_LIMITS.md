@@ -48,6 +48,7 @@ dead-letter queue stay in the free tier at this volume.
 | 16 | DynamoDB on-demand ceiling | 200 read / 100 write units per second | Requests are throttled instead of scaling the bill |
 | 17 | IAM | Bedrock access only to the two chosen model ARNs | Even a code bug cannot call a pricier model |
 | 18 | Data lifetime | needs, invites and counters expire after 3 days (TTL); logs kept 7 days | Storage cannot grow without bound |
+| 18b | Backup | DynamoDB point-in-time recovery, 7 days; `DeletionPolicy`/`UpdateReplacePolicy: Retain` | Lost or bad data is restored to any second in the last 7 days (about 5 min recovery point, about 5 min restore). Costs cents a month at this size |
 | 19 | AWS Budget | $5 per month, email at 50% actual and 100% forecast (always on: `ALERT_EMAIL` is required) | A human finds out early |
 | 19b | Failure alarms | 6 CloudWatch alarms behind one composite alarm that emails (docs/ALARMS.md) | A person is emailed within minutes of a failed workflow, crash, 5xx, dead-lettered simulator run, AI outage or refused email |
 | 20 | Optional `CREATE_KEY` | `x-create-key` header required to create needs | 403 |

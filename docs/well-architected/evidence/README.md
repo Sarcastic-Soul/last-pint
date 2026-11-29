@@ -41,3 +41,25 @@ Measured: 23 to 71 seconds from failure to the SNS publish across all `send` run
   confirmed on 2026-11-26), so the proof of notification here is the alarm history
   ("Successfully executed action arn:aws:sns:...:last-pint-test-alerts"), not an inbox screenshot.
 - Each O- run sent 1 real invite email to a hero inbox (MAIL_MODE=ses), except the `ses` drill.
+
+## F02: restore drill (2026-11-29)
+
+The second review's other High finding, F02, was that the only table had no
+point-in-time recovery, no backup, no `Retain` policy and no restore test. The fix
+turns on PITR (7 days) and sets `DeletionPolicy` and `UpdateReplacePolicy` to
+`Retain`. It was deployed to `last-pint-test` only. CloudFormation updated the
+table in place, with no replacement.
+
+`after/restore-drill/` records one run of `scripts/restore_drill.py` on need
+`XsxpJzZkYzzN` (FILLED 3/3, recorded first with `run_need.sh` in `need/`):
+
+| Step | Time (UTC) | Result |
+|---|---|---|
+| Copy the need's items | 06:54:21 | 34 items, board answers 200 |
+| Wait until PITR covers that moment | 06:54:21 to 06:59:27 | Restore point 06:54:27 (PITR lags real time by about 5 minutes) |
+| Delete the items | 06:59:31 | Board answers 404: the need is gone |
+| Restore the table to 06:54:27 into a new table | 06:59:32 to 07:03:54 | ACTIVE after **262 s** |
+| Compare | 07:03:55 | 34 items, **identical** to the copy |
+| Copy back, delete the restored table | 07:03:56 | Board answers 200 again |
+
+Recovery point about 5 minutes, recovery time about 5 minutes for this table.

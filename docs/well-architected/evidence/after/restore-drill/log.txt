@@ -1,0 +1,9 @@
+06:54:21Z  need XsxpJzZkYzzN: 34 items in last-pint-test-Table-17XG7KM92RRW1, board answers 200
+06:54:21Z  waiting until point-in-time recovery covers that moment
+06:59:27Z  restore point 06:54:27Z
+06:59:31Z  deleted 34 items, board answers 404
+06:59:32Z  restore started into last-pint-test-restore-drill-11290659
+07:03:54Z  restored table ACTIVE after 262 s
+07:03:55Z  restored 34 items, identical to the copy: True
+07:03:56Z  items copied back into last-pint-test-Table-17XG7KM92RRW1, board answers 200
+07:03:57Z  deleted last-pint-test-restore-drill-11290659

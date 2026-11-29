@@ -49,6 +49,14 @@ donor clicks yes ── api Lambda ── DynamoDB transaction:
   `docs/ALARMS.md`. This came out of an AWS Well-Architected review; the
   reports, the before/after drills and both deployments are in
   `docs/well-architected/`.
+- **Data can be restored.** The table has point-in-time recovery (7 days) and
+  `Retain` on delete and replace, so a bad deploy or `sam delete` cannot take
+  the bookings with it. Recovery point: about 5 minutes (how far PITR lags).
+  Recovery time: about 5 minutes; a drill restored a need's 34 items in 262 s,
+  identical to the copy taken before they were deleted
+  (`scripts/restore_drill.py`, evidence in
+  `docs/well-architected/evidence/after/restore-drill/`). Because of `Retain`,
+  `sam delete` leaves the table behind; delete it by hand if you mean to.
 
 ## What is real and what is simulated
 

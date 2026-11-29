@@ -288,3 +288,11 @@ def test_every_custom_metric_the_code_emits_has_an_alarm_or_is_listed(template):
     assert emitted_names == {"ModelCallFailed", "AiUnavailable", "EmailSendFailed"}
     # One failed model is normal (the fallback covers it); only the user-visible ones page.
     assert alarmed == {"AiUnavailable", "EmailSendFailed"}
+
+
+def test_table_survives_a_bad_deploy_and_can_be_restored(template):
+    table = template["Resources"]["Table"]
+    # A stack delete or a replacing change must not take the only data store with it.
+    assert table["DeletionPolicy"] == "Retain" and table["UpdateReplacePolicy"] == "Retain"
+    pitr = table["Properties"]["PointInTimeRecoverySpecification"]
+    assert pitr["PointInTimeRecoveryEnabled"] is True

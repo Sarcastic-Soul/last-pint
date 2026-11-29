@@ -67,11 +67,36 @@ fires two alarms, and nothing acts on an alarm automatically. See
   `lambda-errors` fired at 59 s, `workflow-failed` 22 s later, one email.
   Details in [evidence/](evidence/README.md).
 
-Still open: nothing acts on an alarm automatically, and F02 (table backup).
+Still open: nothing acts on an alarm automatically.
+
+## F02: table backup (2026-11-29)
+
+The second review's other High finding: the only data store had no
+point-in-time recovery, no backup, no `Retain` policy and no restore test.
+
+- `template.yaml`: PITR on (7 days), `DeletionPolicy` and `UpdateReplacePolicy`
+  set to `Retain`. Deployed to the test stack; the table was updated in place.
+- `scripts/restore_drill.py`: deletes one need's items, restores the table to the
+  moment before into a new table, compares, copies back. One run: 34 items
+  restored in **262 s**, identical to the copy; the board went 404 and back to 200.
+  See [evidence/](evidence/README.md).
+- README states the recovery point (about 5 min) and recovery time (about 5 min).
+
+Reliability-pillar re-run of the skill on the changed code
+([review-reliability-f02.md](review-reliability-f02.md), ledger in
+[ledger-reliability-f02/](ledger-reliability-f02/), 63 of 63 pages read fresh):
+REL09-BP03 (automatic backups) went from Not Implemented / High to Implemented;
+the other six F02 best practices (REL09-BP01, -BP02, -BP04, REL13-BP01 to -BP03)
+are now Partially Implemented / Low. No REL09 or REL13 row is above Low. What is
+left is Low: the restore is proven once, by hand, on a small table; no
+scheduled drill, no whole-table runbook, no `DeletionProtectionEnabled`.
+The same run graded about 27 unchanged rows lighter than the full run did, so
+its Reliability score (4, up from 3) is not all from this change.
 
 ## Files
 
 - [review-before.md](review-before.md): first full review, with [ledger-before/](ledger-before/) (one row per best practice, with quotes from the page read)
 - [review-after.md](review-after.md): second full review, with [ledger-after/](ledger-after/)
 - [review-before-after.md](review-before-after.md): what moved and why. 72 of the 96 changes come from the second run grading unchanged code differently, not from the fix; this file separates them.
+- [review-reliability-f02.md](review-reliability-f02.md): Reliability-only re-run after the F02 fix, with [ledger-reliability-f02/](ledger-reliability-f02/)
 - [evidence/](evidence/README.md): board JSON and screenshots, Step Functions history, alarm history for every drill, recorded with `scripts/run_need.sh`
